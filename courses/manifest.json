@@ -273,5 +273,281 @@
         "sources": []
       }
     ]
+  },
+  {
+    "id": "AI510",
+    "title": "AI510 - Cybersecurity and Innovation",
+    "tests": [
+      {
+        "id": "mock-exam",
+        "title": "Mock Exam (official)",
+        "file": "courses/AI510_CYBER/mock-exam/mock-exam.md",
+        "questions": 29,
+        "points": 29,
+        "formats": [
+          "open"
+        ],
+        "sources": [
+          {
+            "name": "MockExam-with-solutions",
+            "file": "courses/AI510_CYBER/mock-exam/MockExam-with-solutions.pdf"
+          },
+          {
+            "name": "MockExam",
+            "file": "courses/AI510_CYBER/mock-exam/MockExam.pdf"
+          }
+        ]
+      },
+      {
+        "id": "lecture01a-cybersecurity-fundamentals",
+        "title": "Lecture 1a: Cybersecurity Fundamentals",
+        "file": "courses/AI510_CYBER/lecture01a-cybersecurity-fundamentals/lecture01a-cybersecurity-fundamentals.md",
+        "questions": 24,
+        "points": 26,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture01b-crypto-primer",
+        "title": "Lecture 1b: Cryptography Primer",
+        "file": "courses/AI510_CYBER/lecture01b-crypto-primer/lecture01b-crypto-primer.md",
+        "questions": 27,
+        "points": 32,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture02-networking-fundamentals",
+        "title": "Lecture 2: Networking Fundamentals",
+        "file": "courses/AI510_CYBER/lecture02-networking-fundamentals/lecture02-networking-fundamentals.md",
+        "questions": 24,
+        "points": 24,
+        "formats": [
+          "single",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture03-application-layer",
+        "title": "Lecture 3: Application Layer",
+        "file": "courses/AI510_CYBER/lecture03-application-layer/lecture03-application-layer.md",
+        "questions": 32,
+        "points": 32,
+        "formats": [
+          "single",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture04-transport-layer",
+        "title": "Lecture 4: Transport Layer",
+        "file": "courses/AI510_CYBER/lecture04-transport-layer/lecture04-transport-layer.md",
+        "questions": 41,
+        "points": 47,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture05a-network-layer",
+        "title": "Lecture 5a: Network Layer",
+        "file": "courses/AI510_CYBER/lecture05a-network-layer/lecture05a-network-layer.md",
+        "questions": 35,
+        "points": 44,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture05b-sdn",
+        "title": "Lecture 5b: Software Defined Networking",
+        "file": "courses/AI510_CYBER/lecture05b-sdn/lecture05b-sdn.md",
+        "questions": 18,
+        "points": 25,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture06-link-layer",
+        "title": "Lecture 6: Link Layer & WiFi",
+        "file": "courses/AI510_CYBER/lecture06-link-layer/lecture06-link-layer.md",
+        "questions": 35,
+        "points": 41,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture07-user-authentication",
+        "title": "Lecture 7: User Authentication & Access Control",
+        "file": "courses/AI510_CYBER/lecture07-user-authentication/lecture07-user-authentication.md",
+        "questions": 40,
+        "points": 46,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture08-human-factors",
+        "title": "Lecture 8: Human Factors",
+        "file": "courses/AI510_CYBER/lecture08-human-factors/lecture08-human-factors.md",
+        "questions": 35,
+        "points": 38,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture09-privacy",
+        "title": "Lecture 9: Fundamentals of Privacy",
+        "file": "courses/AI510_CYBER/lecture09-privacy/lecture09-privacy.md",
+        "questions": 39,
+        "points": 48,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture10-firewalls-ids-ips",
+        "title": "Lecture 10: Firewalls, IDS & IPS",
+        "file": "courses/AI510_CYBER/lecture10-firewalls-ids-ips/lecture10-firewalls-ids-ips.md",
+        "questions": 28,
+        "points": 35,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture11a-attacking-systems",
+        "title": "Lecture 11a: Attacking Systems",
+        "file": "courses/AI510_CYBER/lecture11a-attacking-systems/lecture11a-attacking-systems.md",
+        "questions": 27,
+        "points": 31,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "lecture11b-standards-frameworks",
+        "title": "Lecture 11b: Standards & Frameworks",
+        "file": "courses/AI510_CYBER/lecture11b-standards-frameworks/lecture11b-standards-frameworks.md",
+        "questions": 20,
+        "points": 23,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general1-calculations",
+        "title": "General 1: Calculations",
+        "file": "courses/AI510_CYBER/general1-calculations/general1-calculations.md",
+        "questions": 20,
+        "points": 20,
+        "formats": [
+          "single",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general2-attacks-defences",
+        "title": "General 2: Attacks & Defences",
+        "file": "courses/AI510_CYBER/general2-attacks-defences/general2-attacks-defences.md",
+        "questions": 20,
+        "points": 32,
+        "formats": [
+          "single",
+          "group",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general3-mixed-up",
+        "title": "General 3: Easily Mixed Up",
+        "file": "courses/AI510_CYBER/general3-mixed-up/general3-mixed-up.md",
+        "questions": 25,
+        "points": 25,
+        "formats": [
+          "single",
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general4-exam-style-a",
+        "title": "General 4: Exam Style A (written)",
+        "file": "courses/AI510_CYBER/general4-exam-style-a/general4-exam-style-a.md",
+        "questions": 8,
+        "points": 8,
+        "formats": [
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general5-exam-style-b",
+        "title": "General 5: Exam Style B (written)",
+        "file": "courses/AI510_CYBER/general5-exam-style-b/general5-exam-style-b.md",
+        "questions": 10,
+        "points": 10,
+        "formats": [
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "exercises",
+        "title": "Exercise Sessions (written answers)",
+        "file": "courses/AI510_CYBER/exercises/exercises.md",
+        "questions": 32,
+        "points": 32,
+        "formats": [
+          "open"
+        ],
+        "sources": []
+      }
+    ]
   }
 ]
