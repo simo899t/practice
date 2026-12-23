@@ -590,18 +590,6 @@
           "open"
         ],
         "sources": []
-      },
-      {
-        "id": "exercises",
-        "title": "Exercise Sessions by AI",
-        "year": 2026,
-        "file": "courses/AI510_CYBER/exercises/exercises.md",
-        "questions": 32,
-        "points": 32,
-        "formats": [
-          "open"
-        ],
-        "sources": []
       }
     ]
   }
