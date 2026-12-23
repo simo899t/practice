@@ -1,4 +1,4 @@
-# Lecture 2: Networking Fundamentals
+# Lecture 2: Networking Fundamentals by AI
 
 ## Networking Basics
 What is found at the network edge?

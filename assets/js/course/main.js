@@ -3,7 +3,7 @@
 import { byId, el, icon, ICONS } from '../core/dom.js';
 import { mountThemeToggle } from '../core/theme.js';
 import { plural } from '../core/format.js';
-import { allScores } from '../core/storage.js';
+import { allScores, readJSON, writeJSON } from '../core/storage.js';
 import {
   courseLabel,
   courseProgress,
@@ -12,6 +12,7 @@ import {
   loadCatalog,
   subjectName,
   subjectsOf,
+  testFolders,
   testHref,
 } from '../core/catalog.js';
 import { FORMATS } from '../quiz/model.js';
@@ -89,6 +90,37 @@ function testCard(course, test, scores) {
   ]);
 }
 
+/* ── Folders ───────────────────────────────────────────────────────────── */
+
+const FOLDERS_KEY = 'open-folders';
+const folderKey = (course, name) => `${course.id}/${name}`;
+
+/** Folders start closed and stay the way they were left, in this browser. */
+function rememberFolder(key, open) {
+  const others = readJSON(FOLDERS_KEY, []).filter((entry) => entry !== key);
+  writeJSON(FOLDERS_KEY, open ? [...others, key] : others);
+}
+
+function testFolder(course, { name, tests }, scores) {
+  const key = folderKey(course, name);
+  const { questions } = courseStats({ tests });
+  const progress = courseProgress({ tests }, scores);
+
+  const folder = el('details', { class: 'test-folder', open: readJSON(FOLDERS_KEY, []).includes(key) }, [
+    el('summary', { class: 'folder-head' }, [
+      icon(ICONS.chevron, { size: 16 }),
+      el('h3', { class: 'folder-name', text: name }),
+      el('span', { class: 'folder-meta' }, [
+        el('span', { text: `${plural(tests.length, 'test')} · ${plural(questions, 'question')}` }),
+        progress ? el('span', { text: `${progress.attempted}/${progress.total} tried · ${progress.average}%` }) : null,
+      ]),
+    ]),
+    el('div', { class: 'folder-tests' }, tests.map((test) => testCard(course, test, scores))),
+  ]);
+  folder.addEventListener('toggle', () => rememberFolder(key, folder.open));
+  return folder;
+}
+
 /* ── Archive ───────────────────────────────────────────────────────────── */
 
 const extensionOf = (file) => (String(file).match(/\.([a-z0-9]+)$/i)?.[1] ?? '').toUpperCase();
@@ -138,12 +170,16 @@ function renderCourse(course) {
   const page = el('div', { class: 'course-page fade-in' }, [head]);
 
   const tests = course.tests ?? [];
+  const { loose, folders } = testFolders(course);
   const testsSection = el('section', { class: 'course-section' }, [
     el('h2', { class: 'section-title' }, ['Tests', el('span', { class: 'section-count', text: String(tests.length) })]),
   ]);
   testsSection.append(
     tests.length
-      ? el('div', { class: 'test-grid' }, tests.map((test) => testCard(course, test, scores)))
+      ? el('div', { class: 'test-grid' }, [
+          ...loose.map((test) => testCard(course, test, scores)),
+          ...folders.map((folder) => testFolder(course, folder, scores)),
+        ])
       : el('p', { class: 'course-empty', text: 'No tests transcribed yet.' })
   );
   page.append(testsSection);

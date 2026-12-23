@@ -72,6 +72,28 @@ export function groupBySubject(courses, filter = 'all') {
     .map(([subject, list]) => ({ subject, courses: openableFirst(list) }));
 }
 
+/**
+ * Splits a course's tests into the loose ones and the folders they are filed
+ * under (a test's optional `folder` name), both in manifest order.
+ * @returns {{loose: Array, folders: Array<{name: string, tests: Array}>}}
+ */
+export function testFolders(course) {
+  const loose = [];
+  const folders = new Map();
+
+  for (const test of course.tests ?? []) {
+    const name = String(test.folder ?? '').trim();
+    if (!name) {
+      loose.push(test);
+      continue;
+    }
+    if (!folders.has(name)) folders.set(name, []);
+    folders.get(name).push(test);
+  }
+
+  return { loose, folders: [...folders].map(([name, tests]) => ({ name, tests })) };
+}
+
 export function courseStats(course) {
   const tests = course.tests ?? [];
   return {

@@ -280,7 +280,7 @@
     "tests": [
       {
         "id": "mock-exam",
-        "title": "Mock Exam (official)",
+        "title": "Mock Exam 2026",
         "file": "courses/AI510_CYBER/mock-exam/mock-exam.md",
         "questions": 29,
         "points": 29,
@@ -300,7 +300,8 @@
       },
       {
         "id": "lecture01a-cybersecurity-fundamentals",
-        "title": "Lecture 1a: Cybersecurity Fundamentals",
+        "title": "Lecture 1a: Cybersecurity Fundamentals by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01a-cybersecurity-fundamentals/lecture01a-cybersecurity-fundamentals.md",
         "questions": 24,
         "points": 26,
@@ -313,7 +314,8 @@
       },
       {
         "id": "lecture01b-crypto-primer",
-        "title": "Lecture 1b: Cryptography Primer",
+        "title": "Lecture 1b: Cryptography Primer by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01b-crypto-primer/lecture01b-crypto-primer.md",
         "questions": 27,
         "points": 32,
@@ -326,7 +328,8 @@
       },
       {
         "id": "lecture02-networking-fundamentals",
-        "title": "Lecture 2: Networking Fundamentals",
+        "title": "Lecture 2: Networking Fundamentals by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture02-networking-fundamentals/lecture02-networking-fundamentals.md",
         "questions": 24,
         "points": 24,
@@ -338,7 +341,8 @@
       },
       {
         "id": "lecture03-application-layer",
-        "title": "Lecture 3: Application Layer",
+        "title": "Lecture 3: Application Layer by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture03-application-layer/lecture03-application-layer.md",
         "questions": 32,
         "points": 32,
@@ -350,7 +354,8 @@
       },
       {
         "id": "lecture04-transport-layer",
-        "title": "Lecture 4: Transport Layer",
+        "title": "Lecture 4: Transport Layer by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture04-transport-layer/lecture04-transport-layer.md",
         "questions": 41,
         "points": 47,
@@ -363,7 +368,8 @@
       },
       {
         "id": "lecture05a-network-layer",
-        "title": "Lecture 5a: Network Layer",
+        "title": "Lecture 5a: Network Layer by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05a-network-layer/lecture05a-network-layer.md",
         "questions": 35,
         "points": 44,
@@ -376,7 +382,8 @@
       },
       {
         "id": "lecture05b-sdn",
-        "title": "Lecture 5b: Software Defined Networking",
+        "title": "Lecture 5b: Software Defined Networking by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05b-sdn/lecture05b-sdn.md",
         "questions": 18,
         "points": 25,
@@ -389,7 +396,8 @@
       },
       {
         "id": "lecture06-link-layer",
-        "title": "Lecture 6: Link Layer & WiFi",
+        "title": "Lecture 6: Link Layer & WiFi by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture06-link-layer/lecture06-link-layer.md",
         "questions": 35,
         "points": 41,
@@ -402,7 +410,8 @@
       },
       {
         "id": "lecture07-user-authentication",
-        "title": "Lecture 7: User Authentication & Access Control",
+        "title": "Lecture 7: User Authentication & Access Control by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture07-user-authentication/lecture07-user-authentication.md",
         "questions": 40,
         "points": 46,
@@ -415,7 +424,8 @@
       },
       {
         "id": "lecture08-human-factors",
-        "title": "Lecture 8: Human Factors",
+        "title": "Lecture 8: Human Factors by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture08-human-factors/lecture08-human-factors.md",
         "questions": 35,
         "points": 38,
@@ -428,7 +438,8 @@
       },
       {
         "id": "lecture09-privacy",
-        "title": "Lecture 9: Fundamentals of Privacy",
+        "title": "Lecture 9: Fundamentals of Privacy by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture09-privacy/lecture09-privacy.md",
         "questions": 39,
         "points": 48,
@@ -441,7 +452,8 @@
       },
       {
         "id": "lecture10-firewalls-ids-ips",
-        "title": "Lecture 10: Firewalls, IDS & IPS",
+        "title": "Lecture 10: Firewalls, IDS & IPS by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture10-firewalls-ids-ips/lecture10-firewalls-ids-ips.md",
         "questions": 28,
         "points": 35,
@@ -454,7 +466,8 @@
       },
       {
         "id": "lecture11a-attacking-systems",
-        "title": "Lecture 11a: Attacking Systems",
+        "title": "Lecture 11a: Attacking Systems by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11a-attacking-systems/lecture11a-attacking-systems.md",
         "questions": 27,
         "points": 31,
@@ -467,7 +480,8 @@
       },
       {
         "id": "lecture11b-standards-frameworks",
-        "title": "Lecture 11b: Standards & Frameworks",
+        "title": "Lecture 11b: Standards & Frameworks by AI",
+        "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11b-standards-frameworks/lecture11b-standards-frameworks.md",
         "questions": 20,
         "points": 23,
@@ -480,7 +494,8 @@
       },
       {
         "id": "general1-calculations",
-        "title": "General 1: Calculations",
+        "title": "General 1: Calculations by AI",
+        "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general1-calculations/general1-calculations.md",
         "questions": 20,
         "points": 20,
@@ -492,7 +507,8 @@
       },
       {
         "id": "general2-attacks-defences",
-        "title": "General 2: Attacks & Defences",
+        "title": "General 2: Attacks & Defences by AI",
+        "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general2-attacks-defences/general2-attacks-defences.md",
         "questions": 20,
         "points": 32,
@@ -505,7 +521,8 @@
       },
       {
         "id": "general3-mixed-up",
-        "title": "General 3: Easily Mixed Up",
+        "title": "General 3: Easily Mixed Up by AI",
+        "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general3-mixed-up/general3-mixed-up.md",
         "questions": 25,
         "points": 25,
@@ -517,7 +534,8 @@
       },
       {
         "id": "general4-exam-style-a",
-        "title": "General 4: Exam Style A (written)",
+        "title": "General 4: Exam Style A by AI",
+        "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general4-exam-style-a/general4-exam-style-a.md",
         "questions": 8,
         "points": 8,
@@ -528,7 +546,8 @@
       },
       {
         "id": "general5-exam-style-b",
-        "title": "General 5: Exam Style B (written)",
+        "title": "General 5: Exam Style B by AI",
+        "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general5-exam-style-b/general5-exam-style-b.md",
         "questions": 10,
         "points": 10,
@@ -539,7 +558,7 @@
       },
       {
         "id": "exercises",
-        "title": "Exercise Sessions (written answers)",
+        "title": "Exercise Sessions by AI",
         "file": "courses/AI510_CYBER/exercises/exercises.md",
         "questions": 32,
         "points": 32,

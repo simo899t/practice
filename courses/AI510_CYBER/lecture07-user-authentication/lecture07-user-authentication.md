@@ -1,4 +1,4 @@
-# Lecture 7: User Authentication & Access Control
+# Lecture 7: User Authentication & Access Control by AI
 
 ## Authentication Basics
 What are the three authentication factors?

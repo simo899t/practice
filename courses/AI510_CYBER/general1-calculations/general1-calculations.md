@@ -1,4 +1,4 @@
-# General 1: Calculations
+# General 1: Calculations by AI
 
 ## Networks
 A 1,500-byte packet is sent over a 50 Mbit/s link. What is the transmission delay?

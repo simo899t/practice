@@ -8,6 +8,7 @@ import {
   groupBySubject,
   openableFirst,
   subjectsOf,
+  testFolders,
   testHref,
 } from '../assets/js/core/catalog.js';
 
@@ -75,4 +76,19 @@ test('links carry the course id so the quiz can lead back to the course', () => 
   const href = new URLSearchParams(testHref(AI501, AI501.tests[0]).split('?')[1]);
   assert.equal(href.get('file'), 'a.json');
   assert.equal(href.get('courseId'), 'AI501_DS843');
+});
+
+test('tests are split into loose ones and folders, in manifest order', () => {
+  const { loose, folders } = testFolders(
+    course('X', 'X - Y', [
+      { title: 'Exam' },
+      { title: 'Lecture 1', folder: 'Lectures' },
+      { title: 'General', folder: 'General' },
+      { title: 'Lecture 2', folder: 'Lectures' },
+      { title: 'Blank', folder: ' ' },
+    ])
+  );
+  assert.deepEqual(loose.map((t) => t.title), ['Exam', 'Blank']);
+  assert.deepEqual(folders.map((f) => [f.name, f.tests.length]), [['Lectures', 2], ['General', 1]]);
+  assert.deepEqual(testFolders({ id: 'Z' }), { loose: [], folders: [] });
 });

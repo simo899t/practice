@@ -1,4 +1,4 @@
-# Lecture 8: Human Factors
+# Lecture 8: Human Factors by AI
 
 ## Human Behaviour
 How should "Dave", the ordinary employee, be seen in layered security?

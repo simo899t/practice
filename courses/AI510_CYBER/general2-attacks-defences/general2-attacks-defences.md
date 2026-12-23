@@ -1,4 +1,4 @@
-# General 2: Attacks & Defences
+# General 2: Attacks & Defences by AI
 
 ## Find the Attack
 You open sdu.dk, but land on a copy with a different IP address. The address bar shows sdu.dk. What is the most likely cause?

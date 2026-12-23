@@ -1,4 +1,4 @@
-# Exercise Sessions (written answers)
+# Exercise Sessions by AI
 
 ## Ex 1: Fundamentals
 Explain the three protection goals in the CIA triad in your own words.

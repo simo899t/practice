@@ -55,6 +55,11 @@ A course folder belongs to the manifest course whose `id` it starts with
    formats and PDF links are refreshed. Sync also prints any problems in
    the file, with line numbers.
 
+To file tests in a folder on the course page, give them the same `folder` in
+`courses/manifest.json`, e.g. `"folder": "Lectures 2026"`. Tests without one
+stay on top; folders follow in the order they first appear. Only the listing
+changes: files stay where they are, and sync keeps the field.
+
 ### Test format
 
 A test is a Markdown file. Each question starts with a `##` heading, which

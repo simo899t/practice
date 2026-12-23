@@ -1,4 +1,4 @@
-# Lecture 10: Firewalls, IDS & IPS
+# Lecture 10: Firewalls, IDS & IPS by AI
 
 ## Firewalls
 What is a firewall?

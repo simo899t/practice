@@ -1,4 +1,4 @@
-# Lecture 1a: Cybersecurity Fundamentals
+# Lecture 1a: Cybersecurity Fundamentals by AI
 
 ## Protection Goals
 Which three protection goals make up the CIA triad?

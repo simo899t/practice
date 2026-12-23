@@ -1,4 +1,4 @@
-# Lecture 5a: Network Layer
+# Lecture 5a: Network Layer by AI
 
 ## Inside a Router
 Which time frames fit the two planes of a router?

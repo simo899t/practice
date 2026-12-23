@@ -1,4 +1,4 @@
-# Lecture 11b: Standards & Frameworks
+# Lecture 11b: Standards & Frameworks by AI
 
 ## NIS 2
 What is NIS 2?

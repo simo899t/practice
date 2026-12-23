@@ -1,4 +1,4 @@
-# Lecture 9: Fundamentals of Privacy
+# Lecture 9: Fundamentals of Privacy by AI
 
 ## What Is Privacy?
 What are the three privacy paradigms?

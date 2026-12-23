@@ -1,4 +1,4 @@
-# General 4: Exam Style A (written)
+# General 4: Exam Style A by AI
 
 ## Task 1: HTTP & DNS
 > **Request:** GET /news.html HTTP/1.1, Host: www.example.dk, If-Modified-Since: Mon, 14 Dec 2026 09:00:00 GMT

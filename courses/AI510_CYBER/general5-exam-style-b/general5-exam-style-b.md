@@ -1,4 +1,4 @@
-# General 5: Exam Style B (written)
+# General 5: Exam Style B by AI
 
 ## Task 1: Networks
 A user says "the Internet is slow". Name the four sources of delay in a router, and state which one varies most with load.

@@ -1,4 +1,4 @@
-# Lecture 1b: Cryptography Primer
+# Lecture 1b: Cryptography Primer by AI
 
 ## Cryptography
 What defines symmetric encryption?

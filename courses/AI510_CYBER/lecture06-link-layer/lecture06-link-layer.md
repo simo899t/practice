@@ -1,4 +1,4 @@
-# Lecture 6: Link Layer & WiFi
+# Lecture 6: Link Layer & WiFi by AI
 
 ## Services & Error Detection
 What is the link layer responsible for?

@@ -1,4 +1,4 @@
-# Lecture 11a: Attacking Systems
+# Lecture 11a: Attacking Systems by AI
 
 ## Kill Chain
 An attacker sends an e-mail with a malicious link. Which stage of the kill chain?

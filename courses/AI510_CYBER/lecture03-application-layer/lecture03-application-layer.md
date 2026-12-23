@@ -1,4 +1,4 @@
-# Lecture 3: Application Layer
+# Lecture 3: Application Layer by AI
 
 ## Application Layer
 "HTTP is stateless by default, but the client can enable statefulness." Is this right?

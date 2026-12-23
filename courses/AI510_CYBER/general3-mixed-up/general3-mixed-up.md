@@ -1,4 +1,4 @@
-# General 3: Easily Mixed Up
+# General 3: Easily Mixed Up by AI
 
 ## Networks
 Flow control or congestion control: the receiver's buffer is almost full.
