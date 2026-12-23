@@ -14,6 +14,7 @@ import {
   subjectsOf,
   testFolders,
   testHref,
+  titleBesideYear,
 } from '../core/catalog.js';
 import { FORMATS } from '../quiz/model.js';
 import { subjectTags } from '../home/course-tile.js';
@@ -76,7 +77,7 @@ function scoreLine(test, scores) {
 function testCard(course, test, scores) {
   return el('article', { class: 'test-card' }, [
     el('h3', { class: 'test-title' }, [
-      el('a', { class: 'test-link', href: testHref(course, test), text: test.title }),
+      el('a', { class: 'test-link', href: testHref(course, test), text: titleBesideYear(test) }),
       test.year ? el('span', { class: 'tag year-tag', text: String(test.year), title: `From ${test.year}` }) : null,
     ]),
     el('p', { class: 'test-meta' }, formatsLine(test)),

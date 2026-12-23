@@ -10,6 +10,7 @@ import {
   subjectsOf,
   testFolders,
   testHref,
+  titleBesideYear,
 } from '../assets/js/core/catalog.js';
 
 const course = (id, title, tests = [], archive = []) => ({ id, title, tests, archive });
@@ -91,4 +92,12 @@ test('tests are split into loose ones and folders, in manifest order', () => {
   assert.deepEqual(loose.map((t) => t.title), ['Exam', 'Blank']);
   assert.deepEqual(folders.map((f) => [f.name, f.tests.length]), [['Lectures', 2], ['General', 1]]);
   assert.deepEqual(testFolders({ id: 'Z' }), { loose: [], folders: [] });
+});
+
+test('a title does not repeat the year its tag shows', () => {
+  assert.equal(titleBesideYear({ title: 'Exam June 2025 (Part I)', year: 2025 }), 'Exam June (Part I)');
+  assert.equal(titleBesideYear({ title: 'Mock Exam 2026', year: 2026 }), 'Mock Exam');
+  assert.equal(titleBesideYear({ title: 'Exam 2025', year: 2026 }), 'Exam 2025');
+  assert.equal(titleBesideYear({ title: '2026', year: 2026 }), '2026');
+  assert.equal(titleBesideYear({ title: 'Exam 2025' }), 'Exam 2025');
 });

@@ -72,6 +72,14 @@ export function groupBySubject(courses, filter = 'all') {
     .map(([subject, list]) => ({ subject, courses: openableFirst(list) }));
 }
 
+/** The title without the year its tag already shows: "Exam June 2025" -> "Exam June". */
+export function titleBesideYear(test) {
+  const title = String(test.title ?? '');
+  if (!test.year) return title;
+  const short = title.replace(new RegExp(`\\b${test.year}\\b`), '').replace(/\s+/g, ' ').trim();
+  return short || title;
+}
+
 /**
  * Splits a course's tests into the loose ones and the folders they are filed
  * under (a test's optional `folder` name), both in manifest order.
