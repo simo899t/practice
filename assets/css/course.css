@@ -73,9 +73,21 @@
 
 .test-title {
   grid-area: title;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
   font-size: 1.0625rem;
   line-height: 1.35;
 }
+
+/* The year, in the shape of the subject tags but without a colour */
+.year-tag {
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.test-card:hover .year-tag { background: var(--surface); }
 
 /* The title link covers the whole row; the PDF links are lifted above it. */
 .test-link { text-decoration: none; }

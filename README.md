@@ -55,6 +55,10 @@ A course folder belongs to the manifest course whose `id` it starts with
    formats and PDF links are refreshed. Sync also prints any problems in
    the file, with line numbers.
 
+The year shown next to a test is its `year` in `courses/manifest.json`. Sync
+guesses it from the title or folder name of a new test; set it by hand when
+neither has one.
+
 To file tests in a folder on the course page, give them the same `folder` in
 `courses/manifest.json`, e.g. `"folder": "Lectures 2026"`. Tests without one
 stay on top; folders follow in the order they first appear. Only the listing

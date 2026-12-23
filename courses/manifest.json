@@ -11,6 +11,7 @@
       {
         "id": "exam2025-jun",
         "title": "Exam June 2025 (Part I)",
+        "year": 2025,
         "file": "courses/AI501_DS843_INTRO_AI/exam2025-jun/exam2025.md",
         "questions": 30,
         "points": 30,
@@ -33,6 +34,7 @@
       {
         "id": "exam2025-jan",
         "title": "Exam January 2025",
+        "year": 2025,
         "file": "courses/DM549_DS820_DISCMAT/exam2025-jan/exam2025.md",
         "questions": 15,
         "points": 96,
@@ -55,6 +57,7 @@
       {
         "id": "exam2025",
         "title": "Exam 2025",
+        "year": 2025,
         "file": "courses/DM507_DM578_DS814_ALG_DTASTRC/exam2025/exam2025.md",
         "questions": 32,
         "points": 84,
@@ -78,6 +81,7 @@
       {
         "id": "exam2026",
         "title": "Exam 2026",
+        "year": 2026,
         "file": "courses/AI503_CALC/exam2026-jan/exam2026.md",
         "questions": 10,
         "points": 14,
@@ -95,6 +99,7 @@
       {
         "id": "reexam2026",
         "title": "ReExam 2026",
+        "year": 2026,
         "file": "courses/AI503_CALC/reexam2026-mar/reexam2026.md",
         "questions": 10,
         "points": 14,
@@ -112,6 +117,7 @@
       {
         "id": "sample_exam1",
         "title": "Sample Exam 1",
+        "year": 2024,
         "file": "courses/AI503_CALC/sample_exam1/sample-exam1.md",
         "questions": 11,
         "points": 55,
@@ -134,6 +140,7 @@
       {
         "id": "exam-2025-fall",
         "title": "Exam 2025 Fall",
+        "year": 2025,
         "file": "courses/AI512_ML/exam-2025-fall/exam-2025-fall.md",
         "questions": 13,
         "points": 65,
@@ -150,6 +157,7 @@
       {
         "id": "exam-2025-jan",
         "title": "Exam January 2025",
+        "year": 2025,
         "file": "courses/AI512_ML/exam-2025-jan/exam-2025-jan.md",
         "questions": 12,
         "points": 60,
@@ -166,6 +174,7 @@
       {
         "id": "exam-2024-jan",
         "title": "Exam January 2024",
+        "year": 2024,
         "file": "courses/AI512_ML/exam-2024-jan/exam-2024-jan.md",
         "questions": 13,
         "points": 65,
@@ -182,6 +191,7 @@
       {
         "id": "exam-2024-feb-reexam",
         "title": "Re-exam February 2024",
+        "year": 2024,
         "file": "courses/AI512_ML/exam-2024-feb-reexam/exam-2024-feb-reexam.md",
         "questions": 11,
         "points": 55,
@@ -204,6 +214,7 @@
       {
         "id": "exam-2026",
         "title": "Exam 2026",
+        "year": 2026,
         "file": "courses/AI504_KR/exam2025/exam2026.md",
         "questions": 20,
         "points": 20,
@@ -231,6 +242,7 @@
       {
         "id": "ai-mock-quiz1",
         "title": "Mock Quiz 1 by AI",
+        "year": 2026,
         "file": "courses/AI507_AI_SOC/ai-mock-quiz1/ai-mock-quiz1.md",
         "questions": 160,
         "points": 160,
@@ -242,6 +254,7 @@
       {
         "id": "ai-mock-quiz2",
         "title": "Mock Quiz 2 by AI",
+        "year": 2026,
         "file": "courses/AI507_AI_SOC/ai-mock-quiz2/ai-mock-quiz2.md",
         "questions": 160,
         "points": 160,
@@ -253,6 +266,7 @@
       {
         "id": "ai-mock-quiz3",
         "title": "Mock Quiz 3 by AI",
+        "year": 2026,
         "file": "courses/AI507_AI_SOC/ai-mock-quiz3/ai-mock-quiz3.md",
         "questions": 160,
         "points": 160,
@@ -264,6 +278,7 @@
       {
         "id": "exam2026",
         "title": "Exam 2026",
+        "year": 2026,
         "file": "courses/AI507_AI_SOC/exam2026/exam2026.md",
         "questions": 35,
         "points": 35,
@@ -281,6 +296,7 @@
       {
         "id": "mock-exam",
         "title": "Mock Exam 2026",
+        "year": 2026,
         "file": "courses/AI510_CYBER/mock-exam/mock-exam.md",
         "questions": 29,
         "points": 29,
@@ -301,6 +317,7 @@
       {
         "id": "lecture01a-cybersecurity-fundamentals",
         "title": "Lecture 1a: Cybersecurity Fundamentals by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01a-cybersecurity-fundamentals/lecture01a-cybersecurity-fundamentals.md",
         "questions": 24,
@@ -315,6 +332,7 @@
       {
         "id": "lecture01b-crypto-primer",
         "title": "Lecture 1b: Cryptography Primer by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01b-crypto-primer/lecture01b-crypto-primer.md",
         "questions": 27,
@@ -329,6 +347,7 @@
       {
         "id": "lecture02-networking-fundamentals",
         "title": "Lecture 2: Networking Fundamentals by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture02-networking-fundamentals/lecture02-networking-fundamentals.md",
         "questions": 24,
@@ -342,6 +361,7 @@
       {
         "id": "lecture03-application-layer",
         "title": "Lecture 3: Application Layer by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture03-application-layer/lecture03-application-layer.md",
         "questions": 32,
@@ -355,6 +375,7 @@
       {
         "id": "lecture04-transport-layer",
         "title": "Lecture 4: Transport Layer by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture04-transport-layer/lecture04-transport-layer.md",
         "questions": 41,
@@ -369,6 +390,7 @@
       {
         "id": "lecture05a-network-layer",
         "title": "Lecture 5a: Network Layer by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05a-network-layer/lecture05a-network-layer.md",
         "questions": 35,
@@ -383,6 +405,7 @@
       {
         "id": "lecture05b-sdn",
         "title": "Lecture 5b: Software Defined Networking by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05b-sdn/lecture05b-sdn.md",
         "questions": 18,
@@ -397,6 +420,7 @@
       {
         "id": "lecture06-link-layer",
         "title": "Lecture 6: Link Layer & WiFi by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture06-link-layer/lecture06-link-layer.md",
         "questions": 35,
@@ -411,6 +435,7 @@
       {
         "id": "lecture07-user-authentication",
         "title": "Lecture 7: User Authentication & Access Control by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture07-user-authentication/lecture07-user-authentication.md",
         "questions": 40,
@@ -425,6 +450,7 @@
       {
         "id": "lecture08-human-factors",
         "title": "Lecture 8: Human Factors by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture08-human-factors/lecture08-human-factors.md",
         "questions": 35,
@@ -439,6 +465,7 @@
       {
         "id": "lecture09-privacy",
         "title": "Lecture 9: Fundamentals of Privacy by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture09-privacy/lecture09-privacy.md",
         "questions": 39,
@@ -453,6 +480,7 @@
       {
         "id": "lecture10-firewalls-ids-ips",
         "title": "Lecture 10: Firewalls, IDS & IPS by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture10-firewalls-ids-ips/lecture10-firewalls-ids-ips.md",
         "questions": 28,
@@ -467,6 +495,7 @@
       {
         "id": "lecture11a-attacking-systems",
         "title": "Lecture 11a: Attacking Systems by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11a-attacking-systems/lecture11a-attacking-systems.md",
         "questions": 27,
@@ -481,6 +510,7 @@
       {
         "id": "lecture11b-standards-frameworks",
         "title": "Lecture 11b: Standards & Frameworks by AI",
+        "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11b-standards-frameworks/lecture11b-standards-frameworks.md",
         "questions": 20,
@@ -495,6 +525,7 @@
       {
         "id": "general1-calculations",
         "title": "General 1: Calculations by AI",
+        "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general1-calculations/general1-calculations.md",
         "questions": 20,
@@ -508,6 +539,7 @@
       {
         "id": "general2-attacks-defences",
         "title": "General 2: Attacks & Defences by AI",
+        "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general2-attacks-defences/general2-attacks-defences.md",
         "questions": 20,
@@ -522,6 +554,7 @@
       {
         "id": "general3-mixed-up",
         "title": "General 3: Easily Mixed Up by AI",
+        "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general3-mixed-up/general3-mixed-up.md",
         "questions": 25,
@@ -535,6 +568,7 @@
       {
         "id": "general4-exam-style-a",
         "title": "General 4: Exam Style A by AI",
+        "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general4-exam-style-a/general4-exam-style-a.md",
         "questions": 8,
@@ -547,6 +581,7 @@
       {
         "id": "general5-exam-style-b",
         "title": "General 5: Exam Style B by AI",
+        "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general5-exam-style-b/general5-exam-style-b.md",
         "questions": 10,
@@ -559,6 +594,7 @@
       {
         "id": "exercises",
         "title": "Exercise Sessions by AI",
+        "year": 2026,
         "file": "courses/AI510_CYBER/exercises/exercises.md",
         "questions": 32,
         "points": 32,

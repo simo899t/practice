@@ -23,6 +23,12 @@ test('the manifest lists at least one paper', () => {
   assert.ok(papers.length > 0);
 });
 
+test('every test has a plausible year for its tag', () => {
+  for (const paper of papers) {
+    assert.ok(Number.isInteger(paper.year) && paper.year > 1990 && paper.year < 2100, `${paper.course} · ${paper.title}`);
+  }
+});
+
 for (const paper of papers) {
   test(`${paper.course} · ${paper.title} reads cleanly and matches its cached counts`, () => {
     const { questions, issues, images } = parseTest(readFileSync(join(ROOT, paper.file), 'utf8'));

@@ -18,7 +18,7 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseTest } from '../assets/js/quiz/markdown.js';
 import { summarize } from '../assets/js/quiz/model.js';
-import { describeArchiveFile } from './archive-names.mjs';
+import { archiveYear, describeArchiveFile } from './archive-names.mjs';
 import { stampPages } from './stamp-assets.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
@@ -176,7 +176,8 @@ function main() {
     }
 
     const { courseDir, examDir, title, ...fields } = orphan;
-    course.tests.push({ id: examDir, title: title || titleCase(examDir), ...fields });
+    const year = archiveYear(title ?? '') ?? archiveYear(examDir);
+    course.tests.push({ id: examDir, title: title || titleCase(examDir), ...(year ? { year } : {}), ...fields });
     console.log(`+  added ${label} to ${course.id}`);
   }
 
