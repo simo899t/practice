@@ -1,98 +1,270 @@
-# General 5: Exam Style B by AI
+# Practice Exam B by AI
 
-## Task 1: Networks
-A user says "the Internet is slow". Name the four sources of delay in a router, and state which one varies most with load.
+## 1.1 DNS trace
+> ![](assets/trace-dns.png)
 
-### Answer
-Processing delay, queueing delay, transmission delay and propagation delay.
-Queueing delay varies most: it is small when La/R is near 0, and grows drastically when La/R approaches 1. Above 1, packets are lost.
-
-## Task 1: Networks
-A video call and a file transfer: which transport protocol suits each, and why?
+The selected packet includes a DNS message. What type of message is it, and is it sent by the client or the server? Explain how you know. (1 point)
 
 ### Answer
-**Video call:** UDP. It tolerates some loss but not delay, and a retransmitted packet would arrive too late anyway.
-**File transfer:** TCP. Every byte must arrive correctly, and the application is elastic, so it can use whatever throughput it gets.
+A DNS **response**, sent by the server.
+Where to look: "Domain Name System (response)", and the source port is 53, the DNS server port.
 
-## Task 2: Transport & security
-Your browser shows a padlock on a web shop. What does it guarantee, and what does it not?
+## 1.2 DNS trace
+> ![](assets/trace-dns.png)
 
-### Answer
-**Guarantees:** the connection to the domain in the address bar is encrypted and integrity-protected, and the server has a valid certificate for that domain.
-**Does not guarantee:** that the shop is honest or that the domain is the one you think. Phishing sites have padlocks too. Only 11% in the study interpreted it correctly.
-
-## Task 3: WiFi & VPN
-You work from a café with open WiFi and use a VPN (IPsec, ESP, tunnel mode) to the company. What can another guest see? What can the café's router see? What is not protected?
+Which hostname did the client ask for, and which IP address does it end up with? (1 point)
 
 ### Answer
-Both only see encrypted datagrams between you and the VPN gateway: that you use a VPN, how much you send and when, but not the content, the real destinations or ports.
-**Not protected:** the traffic beyond the VPN gateway, unless it is also encrypted with e.g. TLS. Nor does it protect against phishing, malware or someone looking over your shoulder.
+It asked for mail.students.example and gets 203.0.113.25.
 
-## Task 3: Firewall
-> ACL from top to bottom: (1) allow | any → 10.1.1.10 | TCP | dst port 443. (2) deny | any → 10.1.1.0/24 | all. (3) allow | 10.1.1.0/24 → any | TCP. (4) deny | all.
+## 1.3 DNS trace
+> ![](assets/trace-dns.png)
 
-What happens to each packet, if the filter is stateless? a) From outside to 10.1.1.10:443. b) From outside to 10.1.1.10:22. c) From 10.1.1.20 to an external web server. d) The web server's reply to 10.1.1.20. How do you fix the problem?
-
-### Answer
-a) Allowed by rule 1.
-b) Dropped by rule 2.
-c) Allowed by rule 3.
-d) Dropped by rule 2, so internal clients never get replies.
-**Fix:** before rule 2, allow incoming TCP to ports >1023 with the ACK bit set, or better: use a stateful filter with "check connection", so only replies to existing connections are let in.
-
-## Task 4: Risk & attack trees
-> A student association keeps its members' names, e-mails and payment details in a shared spreadsheet, with a link that everyone on the board has.
-
-Draw an attack tree (textual is fine) for "Get hold of the member data", with at least three branches and a countermeasure for each. Which countermeasure would you prioritise, and why?
+The response has two answer records of different types. What does each of them tell the client? (2 points)
 
 ### Answer
-**Get hold of the member data**
-1. Get the link
-1.1 It is forwarded or found in an old mail → *personal access instead of an open link*
-1.2 A former board member still has it → *remove access when people leave*
-2. Take over a board member's account
-2.1 Phishing → *MFA or passkeys*
-2.2 Reused password → *password manager*
-3. Access to a device
-3.1 Unlocked laptop → *automatic screen lock*
-**Priority:** replace the open link with personal access. It is free, removes the most likely path and makes it possible to revoke access. Also collect less: payment details hardly belong in a spreadsheet (minimise).
+**CNAME:** mail.students.example is an alias for the canonical name webmail.example.
+**A:** webmail.example has the IPv4 address 203.0.113.25.
 
-## Task 4: Vulnerabilities
-> Vulnerability A: AV:N / AC:L / PR:N / UI:N / C:H / I:H / A:H. Vulnerability B: AV:P / AC:H / PR:H / UI:R / C:H / I:N / A:N.
+## 1.4 DNS trace
+> ![](assets/trace-dns.png)
 
-Explain which one you patch first. How could the context change your priority?
+For how long may the client cache the IP address? (1 point)
 
 ### Answer
-**A first:** it can be exploited over the network, with low complexity, without privileges or user interaction, and hits all three protection goals.
-**B** requires physical access, high privileges and help from a user.
-**Context:** risk is probability × damage. If A is on an isolated test machine with no network access, and B is on laptops with trade secrets that often travel, B could matter more.
+60 seconds
+Where to look: Time to live of the A record. The 300 seconds belong to the CNAME record. This is not the same TTL as in the IP header.
 
-## Task 5: Human factors
-> A new system requires employees to approve a push notification each time they open a document, on average 60 times per day.
+## 1.5 DNS trace
+> ![](assets/trace-dns.png)
 
-Assess the solution using the usability metrics, and name a likely security problem. Suggest an improvement.
-
-### Answer
-**Effectiveness:** probably high, as people do manage to open documents. **Efficiency:** poor, with 60 interruptions a day. **Satisfaction:** poor, as it disturbs the primary task.
-**Security problem:** habituation. People approve without thinking, including when it is an attacker who triggers the notification.
-**Improvement:** risk-based authentication, which only asks when something is unusual, or single sign-on with one strong login a day.
-
-## Task 6: Privacy by design
-> A municipality wants to install sensors that count people in a park. The supplier suggests cameras with facial recognition and storage for 5 years.
-
-Use at least four privacy design strategies to improve the solution.
+Which packet contains the query that belongs to the selected response? Which field connects the two? (1 point)
 
 ### Answer
-**Minimise:** count only, with no faces. Use simple motion sensors, and delete raw data at once.
-**Abstract:** store only the number per hour, not individual events.
-**Hide:** encrypt the data and restrict who can access it.
-**Separate:** process locally in the sensor, instead of sending images to a central server.
-**Inform:** signs in the park explaining what is measured and why.
-**Demonstrate:** document and audit that no images are stored.
+Packet 1. The two have the same transaction ID, 0x3e9c.
+Packet 2 has another ID (0x51d0) and asks for an IPv6 address (AAAA).
 
-## Task 6: Privacy
-"We hash the CPR numbers, so the dataset is anonymous." What is wrong with the claim?
+## 1.6 DNS trace
+> ![](assets/trace-dns.png)
+
+What is the size of the complete DNS message in the selected packet? (1 point)
 
 ### Answer
-There are few possible CPR numbers, so an attacker can hash them all and look up the result, just like with PINs. In practice, the hash is therefore reversible.
-Even if it were not, the hash is a fixed pseudonym that links a person's records, and quasi-identifiers such as age and postcode can still identify people. It is pseudonymisation at best, not anonymisation.
+120 bytes
+Where to look: UDP payload. Check: UDP length 128 − 8 bytes of header = 120.
+
+## 2.1 Transport layer
+> ![](assets/trace-dns.png)
+
+Which transport layer protocol is used in this trace, and why does it suit DNS? (1 point)
+
+### Answer
+UDP. A query and its response each fit in a single small message, so DNS avoids the delay of setting up a connection first. If a message is lost, the client simply asks again.
+
+## 2.2 Transport layer
+> ![](assets/trace-tcp.png)
+
+Which application layer protocol do the ports suggest, and which side is the server? (1 point)
+
+### Answer
+HTTPS, since port 443 is used. The server is 203.0.113.25.
+
+## 2.3 Transport layer
+> ![](assets/trace-tcp.png)
+
+Considering the acknowledgement number of the selected TCP packet, how many bytes has the client received in order, and which byte does it expect next? (1 point)
+
+### Answer
+It has received 1460 bytes in order, and expects byte 1461 next.
+
+## 2.4 Transport layer
+> ![](assets/trace-tcp.png)
+
+Which sequence number did the lost segment have, and how can you tell? (2 points)
+
+### Answer
+**1461**. Packet 5 holds bytes 1-1460, but the next segment to arrive (packet 7) starts at 2921, so bytes 1461-2920 are missing.
+The client also keeps sending ACK 1461.
+
+## 2.5 Transport layer
+> ![](assets/trace-tcp.png)
+
+Why does the client send the same acknowledgement number in packets 6, 8, 10 and 12, although it keeps receiving data? (1 point)
+
+### Answer
+TCP uses cumulative ACKs: the number is always the next byte missing in order. Segments that arrive after the gap cannot raise it, and each of them triggers a duplicate ACK.
+
+## 2.6 Transport layer
+> ![](assets/trace-tcp.png)
+
+What does the server do in packet 13, and what made it react? (1 point)
+
+### Answer
+It retransmits the lost segment (Seq = 1461). It reacts to three duplicate ACKs without waiting for the timer to run out: **fast retransmit**.
+
+## 2.7 Transport layer
+> ![](assets/trace-tcp.png)
+
+The acknowledgement number jumps to 7301 in packet 14. Explain why. (1 point)
+
+### Answer
+The gap is now filled. The client had already buffered the later segments (2921-7300), so everything up to byte 7300 is received in order, and it expects 7301 next.
+Check: 5 segments × 1460 bytes = 7300.
+
+## 3.1 Network & link layer
+> ![](assets/trace-dns.png)
+
+What is the source MAC address? (1 point)
+
+### Answer
+c6:70:1f:3a:e8:02
+
+## 3.2 Network & link layer
+> ![](assets/trace-dns.png)
+
+The client is on the network 172.16.4.0/24. Does the source MAC address belong to the DNS server? Explain in 1-2 sentences. (1 point)
+
+### Answer
+No. The DNS server 198.51.100.53 is outside the client's network, so the frame comes from the local router (gateway), which put its own MAC address on it.
+
+## 3.3 Network & link layer
+> ![](assets/trace-dns.png)
+
+Assume that the DNS server sent the packet with a Time to Live of 64. How many routers has it passed? (1 point)
+
+### Answer
+7, because 64 − 57 = 7 and every router lowers the TTL by 1.
+
+## 4.1 Software-defined networking
+> Flow table of a switch: ![](assets/flow-table.png)
+
+What happens to each of the following packets? a) From 10.1.4.7 to 10.3.0.5, TCP port 22. b) From 10.1.4.7 to 10.3.0.5, TCP port 443. c) From 10.2.0.9 to 10.3.0.5, TCP port 22. (2 points)
+
+### Answer
+a) Dropped (priority 300)
+b) Sent out on port 3 (priority 200)
+c) Sent out on port 2 (priority 100). The first two entries only match sources in 10.1.0.0/16.
+When several entries match, the one with the highest priority is used.
+
+## 4.2 Software-defined networking
+> Flow table of a switch: ![](assets/flow-table.png)
+
+What happens to a packet from 10.2.0.9 to 10.9.0.1, and what can the controller do as a result? (1 point)
+
+### Answer
+Only the last entry matches, so the packet is sent to the controller. The controller can decide on a route and install new entries in the switches, so later packets are forwarded directly.
+
+## 5.1 User authentication
+> In a graphical recognition-based scheme, the user picks one face out of 9 in each of 4 rounds. The faces are assigned at random.
+
+What is the size of the theoretical password space? It is sufficient to give the formula with values set in. (1 point)
+
+### Answer
+$P = 9^4$
+In each of the 4 rounds, 1 of 9 images is chosen: $|A|^l$ with $|A| = 9$ and $l = 4$.
+
+## 5.2 User authentication
+> In a graphical recognition-based scheme, the user picks one face out of 9 in each of 4 rounds. The faces are assigned at random.
+
+Is the theoretical password space larger or smaller than that of a 4-digit PIN? Explain in 1-2 sentences. (1 point)
+
+### Answer
+Smaller, since $9^4 < 10^4$. In practice the difference can go the other way, as the faces are assigned at random while people choose predictable PINs.
+
+## 5.3 User authentication
+A service asks for a password and then for the answer to a security question. Is this two-factor authentication? Explain in one sentence. (1 point)
+
+### Answer
+No, because both are something you know, and two-factor authentication requires two *different* factors, such as knowledge and possession.
+
+## 5.4 User authentication
+Why should passwords be hashed with a unique salt per user? (1 point)
+
+### Answer
+Equal passwords then get different hashes, so precomputed tables do not work and the attacker has to attack each user separately.
+Note: the salt does not make it harder to guess one single user's password. A slow hash function does that.
+
+## 6.1 Human factors
+Employees must change their password every month. Many write it on a note under the keyboard. Your boss says that the employees are the problem. Do you agree? Explain in 2-4 sentences. (2 points)
+
+### Answer
+No. The policy asks for more than people can manage next to their actual work, so writing the password down is an understandable way of coping. Forced changes also give little security, because people choose predictable variations. The policy should be changed: no regular expiry, a check against leaked passwords and support for password managers.
+
+## 6.2 Human factors
+An employee opens the attachment of a phishing e-mail. The malware uses a flaw in the PDF reader to run its code. Which stage of the cyber kill chain is this? (1 point)
+
+### Answer
+Exploitation
+The e-mail itself was Delivery. Settling in on the machine afterwards is Installation.
+
+## 6.3 Human factors
+In a simulated phishing campaign, the click rate falls from 20% to 10% between two rounds. Give two reasons why this does not necessarily mean that the employees have become better at spotting phishing. (1 point)
+
+### Answer
+1. The second e-mail may have been easier to spot, or less relevant to the employees.
+2. Colleagues may have warned each other, or fewer people were at work that day.
+Also valid: the employees recognise the simulation rather than real phishing.
+
+## 7.1 Privacy
+> Original dataset: ![](assets/table1-original.png)
+> Released version: ![](assets/table2-released.png)
+
+Which techniques were applied to create the released version? Which of them is perturbative? (2 points)
+
+### Answer
+**Pseudonymisation:** the names are replaced by IDs.
+**Adding noise:** the salaries are changed by small amounts. This is the perturbative one, as the values are no longer true.
+
+## 7.2 Privacy
+> Released version: ![](assets/table2-released.png)
+
+Department and gender are the quasi-identifiers. Which level of k-anonymity is reached in the released version? (1 point)
+
+### Answer
+k = 1
+The only woman in IT and the only man in HR are both unique.
+All groups: Sales/F: 3, Sales/M: 3, IT/M: 4, IT/F: 1, HR/F: 2, HR/M: 1.
+
+## 7.3 Privacy
+> Released version: ![](assets/table2-released.png)
+
+What modification is necessary to achieve 3-anonymity, if only non-perturbative methods are to be used? (2 points)
+
+### Answer
+Suppress the gender for all entries in IT and HR.
+The groups are then Sales/F: 3, Sales/M: 3, IT/\*: 5, HR/\*: 3, so k = 3.
+Suppressing the gender in the whole table also works, but loses more information.
+
+## 7.4 Privacy
+> Released version: ![](assets/table2-released.png)
+
+The company keeps a list that links the IDs to the names. Is the released dataset anonymous for the company? Explain in one sentence. (1 point)
+
+### Answer
+No, it is only pseudonymised, because the list makes it possible to identify the persons again, so it is still personal data under the GDPR.
+
+## 8.1 Firewalls, IDS & IPS
+The IDS shows that one external host sends TCP SYN packets to ports 1-1024 on a server within a few seconds. What is happening, and which stage of the cyber kill chain does it represent? (1 point)
+
+### Answer
+A port scan, where the attacker looks for open ports and services. The stage is Reconnaissance.
+
+## 8.2 Firewalls, IDS & IPS
+The scan comes from 198.18.7.0/24, and the internal network is 10.4.0.0/16. Write an ACL firewall rule that blocks all TCP traffic from this range. (1 point)
+
+### Answer
+**In:** deny | src 198.18.7.0/24 | dst 10.4.0.0/16 | TCP | src port any | dst port any | flag any
+The rule must stand above any rule that would allow the traffic.
+
+## 8.3 Firewalls, IDS & IPS
+What is the difference between an IDS and an IPS? Give one disadvantage of using an IPS. (1 point)
+
+### Answer
+An IDS detects suspicious traffic and raises an alarm, while an IPS sits in the path of the traffic and can also block it.
+**Disadvantage:** a false positive blocks legitimate traffic. It can also slow down the network.
+
+## 8.4 Firewalls, IDS & IPS
+Would a signature-based IDS detect a completely new attack? Explain in one sentence. (1 point)
+
+### Answer
+Most likely not, because it only recognises known patterns, while an anomaly-based IDS has a chance, as it looks for deviations from normal traffic.

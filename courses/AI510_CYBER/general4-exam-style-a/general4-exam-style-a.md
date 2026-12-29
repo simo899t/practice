@@ -1,88 +1,275 @@
-# General 4: Exam Style A by AI
+# Practice Exam A by AI
 
-## Task 1: HTTP & DNS
-> **Request:** GET /news.html HTTP/1.1, Host: www.example.dk, If-Modified-Since: Mon, 14 Dec 2026 09:00:00 GMT
-> **Response:** HTTP/1.1 304 Not Modified, Server: Apache/2.4.58 (Debian), Cache-Control: max-age=3600
+## 1.1 HTTP trace
+> ![](assets/trace-http.png)
 
-a) Which file is requested? b) Which operating system does the server seem to run? c) Does the response contain the page? Explain. d) How long can the copy be used without asking again?
-
-### Answer
-a) /news.html on www.example.dk
-b) Debian (from the Server header)
-c) No. 304 means that the page has not changed since the given date, so the browser uses its own copy.
-d) 3,600 seconds = 1 hour
-
-## Task 1: HTTP & DNS
-Your computer looks up imada.sdu.dk, and nothing is cached. Your local DNS server uses iterated queries. List the steps.
+Is the selected packet an HTTP request or an HTTP response? Explain how you know. (1 point)
 
 ### Answer
-1. The computer asks the local DNS server.
-2. The local server asks a root server, which refers to the servers for .dk.
-3. It asks the .dk TLD server, which refers to the authoritative server for sdu.dk.
-4. It asks the authoritative server, which gives the IP address.
-5. The local server caches the answer and returns it to the computer.
+A **request**, from client to server.
+Where to look: it starts with a method (GET), and the destination port is 80, the HTTP server port.
 
-## Task 2: Transport layer
-> **Packet 1:** 10.0.0.5:51000 → 93.184.215.14:443, Seq = 1, Ack = 1, Len = 517
-> **Packet 2:** 93.184.215.14:443 → 10.0.0.5:51000, Seq = 1, Ack = ?, Len = 1400
-> **Packet 3:** 93.184.215.14:443 → 10.0.0.5:51000, Seq = ?, Ack = ?, Len = 900
+## 1.2 HTTP trace
+> ![](assets/trace-http.png)
 
-a) Fill in the three missing numbers. b) What ACK does the client send after all three packets? c) Which side is the server, and which protocol does the port suggest? d) Packet 2 is lost, but packet 3 arrives. What does the client send?
+Which file is requested in the selected packet, and from which website? (1 point)
 
 ### Answer
-a) Packet 2: Ack = 518. Packet 3: Seq = 1401, Ack = 518.
-b) Ack = 2301 (1 + 1400 + 900)
-c) 93.184.215.14, as it uses the well-known port 443: HTTPS
-d) A duplicate ACK with Ack = 1, since it is still missing byte 1
+/opening-hours.html from www.library.example
+Where to look: the GET line and the Host header, or the Full request URI.
 
-## Task 3: Network & link layer
-> A laptop has IP 192.168.1.23/24, and its gateway is 192.168.1.1. It sends a request to 130.225.157.1. Its ARP table is empty.
+## 1.3 HTTP trace
+> ![](assets/trace-http.png)
 
-a) Is the server on the same subnet? b) Which IP address does the laptop make an ARP query for? c) To which MAC address is the query sent? d) What are the destination MAC and destination IP of the frame with the request?
+Which operating system and browser does the client seem to use? (1 point)
 
 ### Answer
-a) No, it is outside 192.168.1.0/24.
-b) 192.168.1.1, the gateway
-c) FF:FF:FF:FF:FF:FF (broadcast)
-d) Destination MAC: the gateway's. Destination IP: 130.225.157.1.
+Ubuntu (Linux) and Firefox
+Where to look: the User-Agent header. It says something about the client, while a Server header says something about the server.
 
-## Task 3: Network & link layer
-> The laptop 192.168.1.23 sends from port 50123 to 130.225.157.1:443. The router's public address is 87.52.10.4, and it chooses port 62001.
+## 1.4 HTTP trace
+> ![](assets/trace-http.png)
 
-a) What source address and port does the server see? b) What is stored in the NAT table? c) What does the router do with the reply? d) Why can an outsider not directly open a connection to the laptop?
+What is the response code to the selected request? What does it mean? (1 point)
 
 ### Answer
-a) 87.52.10.4:62001
-b) (87.52.10.4, 62001) ↔ (192.168.1.23, 50123)
-c) It replaces destination 87.52.10.4:62001 with 192.168.1.23:50123 and forwards it.
-d) Its address is private and not routed on the Internet, and there is no entry in the table for unsolicited traffic.
+304 Not Modified. The page has not changed since the given time, so the server does not send it again and the browser uses its cached copy.
+Where to look: packet 9.
 
-## Task 4: User authentication
-> A bank lets customers log in with a 4-digit PIN. After 5 wrong attempts, the account is locked. Forgotten PINs are reset by answering "What is your mother's maiden name?"
+## 1.5 HTTP trace
+> ![](assets/trace-http.png)
 
-a) How large is the theoretical password space? b) Is the PIN secure against online guessing? c) What if the hash file leaks? d) What is the weakest link, and what would you change?
+Which header in the selected packet makes the response code in packet 9 possible? (1 point)
 
 ### Answer
-a) $10^4 = 10{,}000$
-b) Reasonably, thanks to the lockout: 5 attempts out of 10,000 for random PINs. But people choose predictable ones, such as 1234 or birth years, so the practical space is much smaller. Lockout can also be abused to block customers.
-c) Then all 10,000 are tried in an instant. Neither salt nor argon2 helps much with such a small space.
-d) The security question: the answer can often be found through OSINT, so it is a side channel around the PIN. Use a stronger recovery method, and add a second factor or passkeys.
+If-Modified-Since: Mon, 07 Dec 2026 08:15:00 GMT
+It also shows that the browser already has a copy of the page (conditional GET).
 
-## Task 5: Human factors
-> A company sends out simulated phishing mails without telling anyone. Those who click are shown on a list in the canteen.
+## 1.6 HTTP trace
+> ![](assets/trace-http.png)
 
-Assess the approach, and suggest a better one.
+Was a new TCP connection opened to fetch /style.css? Explain how you know. (1 point)
 
 ### Answer
-**Problems:** breach of trust, public shaming and a poor security culture, so fewer people will dare to report real attacks. Legal and ethical concerns. It is also unclear what the click rate measures: some were on holiday, others were curious.
-**Better:** involve management and employee representatives, use anonymous figures only, give short and helpful feedback, make reporting easy and praise it. First and foremost, improve the technical measures, so that not everything depends on the individual.
+No. There is no new handshake (SYN) before packet 10, so the same connection is reused.
+This is persistent HTTP, the default in HTTP/1.1 (see Connection: keep-alive).
 
-## Task 6: Privacy
-> A fitness app wants to publish data for research: name, date of birth, postcode, gender, resting heart rate and GPS start point of each run.
+## 1.7 HTTP trace
+> ![](assets/trace-http.png)
 
-a) Sort the attributes into direct identifiers, quasi-identifiers and sensitive data. b) Which attack is the greatest threat? c) Suggest a method for each problematic attribute.
+Could someone who captures the traffic on its way to the server read which page is requested? Explain in one sentence. (1 point)
 
 ### Answer
-a) **Direct:** name. **Quasi:** date of birth, postcode, gender, and GPS start point (often the home address, so close to a direct identifier). **Sensitive:** resting heart rate; GPS can be sensitive too.
-b) Record linkage: date of birth, postcode and gender alone are often unique, and can be linked to public registers.
-c) Name: remove. Date of birth: generalise to age groups. Postcode: generalise to region. GPS: suppress, or generalise to a municipality. Then check k-anonymity and l-diversity.
+Yes, because it is plain HTTP on port 80 without TLS, so both headers and content are unencrypted.
+
+## 2.1 Transport layer
+> ![](assets/trace-http.png)
+
+Which packets in the trace establish the TCP connection, and what is this procedure called? (1 point)
+
+### Answer
+Packets 5, 6 and 7 (SYN; SYN, ACK; ACK): the three-way handshake.
+
+## 2.2 Transport layer
+> ![](assets/trace-http.png)
+
+What is the source port in the selected packet? (1 point)
+
+### Answer
+49822
+
+## 2.3 Transport layer
+> ![](assets/trace-http.png)
+
+How much data was transmitted in the selected TCP segment? (1 point)
+
+### Answer
+263 bytes
+Where to look: TCP Segment Len, not the frame's 317 bytes.
+
+## 2.4 Transport layer
+> ![](assets/trace-http.png)
+
+Which acknowledgement number will the server send once it has received the selected segment? (1 point)
+
+### Answer
+264
+Why: Seq 1 + Len 263 = 264, the next byte the server expects.
+
+## 2.5 Transport layer
+> ![](assets/trace-http.png)
+
+Considering the acknowledgement number of the selected packet, how much HTTP data has the client received from the server so far? (1 point)
+
+### Answer
+None (0 bytes). The ACK number is 1, so the client is still waiting for the first byte.
+Why 1 and not 0: the SYN uses up one sequence number.
+
+## 3.1 Network & link layer
+> ![](assets/trace-network-link.png)
+
+What is the destination IP address? (1 point)
+
+### Answer
+203.0.113.80
+
+## 3.2 Network & link layer
+> ![](assets/trace-network-link.png)
+
+Does the web server see 192.168.1.23 as the source address when the packet arrives? Explain in 1-2 sentences. (1 point)
+
+### Answer
+No. 192.168.1.23 is a private address that is not routed on the Internet, so the NAT router replaces it with its own public address (and usually the source port too).
+
+## 3.3 Network & link layer
+> ![](assets/trace-network-link.png)
+
+What is the destination MAC address, and which device does it belong to? (2 points)
+
+### Answer
+e6:8d:8c:51:a0:3f. It belongs to the **default gateway** 192.168.1.1, not to the web server.
+Where to look: packet 2 gives this MAC address for 192.168.1.1. MAC addresses only apply on the local link.
+
+## 3.4 Network & link layer
+> ![](assets/trace-network-link.png)
+
+To which MAC address was packet 1 sent, and why? (1 point)
+
+### Answer
+To the broadcast address ff:ff:ff:ff:ff:ff, because the client does not yet know the gateway's MAC address and has to ask everyone on the local network.
+
+## 3.5 Network & link layer
+> ![](assets/trace-network-link.png)
+
+Which value will the Time to Live field have when the packet leaves the first router? (1 point)
+
+### Answer
+63
+Every router lowers it by 1. At 0 the packet is dropped, so it cannot circulate forever.
+
+## 4.1 Software-defined networking
+> ![](assets/sdn-network.png)
+
+The blue flow goes from subnet 10.1.0.0/24 to subnet 10.6.0.0/24, and the orange flow from subnet 10.2.0.0/24 to the same destination. The red numbers are port numbers. What are the match-plus-action flow table entries needed in r3, r4, r5 and r6? (2 points)
+
+### Answer
+**r3:** src 10.1.0.0/24, dst 10.6.0.0/24 → forward(3)
+**r3:** src 10.2.0.0/24, dst 10.6.0.0/24 → forward(4)
+**r4:** src 10.1.0.0/24, dst 10.6.0.0/24 → forward(2)
+**r5:** src 10.2.0.0/24, dst 10.6.0.0/24 → forward(2)
+**r6:** dst 10.6.0.0/24 → forward(1)
+r3 must match on the source, as both flows have the same destination. In r6 one entry is enough, but one per flow is also correct.
+
+## 4.2 Software-defined networking
+> ![](assets/sdn-network.png)
+
+The link between r4 and r6 fails. Which entries must the controller change or add so that the blue flow takes the same route as the orange one from r3? (1 point)
+
+### Answer
+**r3 (change):** src 10.1.0.0/24, dst 10.6.0.0/24 → forward(4)
+**r5 (add):** src 10.1.0.0/24, dst 10.6.0.0/24 → forward(2)
+r6 needs no change if it only matches on the destination.
+
+## 5.1 User authentication
+> Password policy for an online service:
+> • Your password must be at least 12 characters long
+> • It must contain an upper case letter, a lower case letter, a digit and a special character
+> • After 10 wrong attempts you must wait 15 minutes
+
+Based on evidence from research that was discussed in the lecture, what are good, what are bad aspects of this password policy? (2 points)
+
+### Answer
+**Good:** a minimum length of 12, and the limit on attempts, which slows down online guessing.
+**Bad:** the required character types. They annoy users and lead to predictable patterns such as Password123!.
+What is missing: a blocklist of common and leaked passwords.
+
+## 5.2 User authentication
+> A phone can be unlocked with a PIN of 4, 5 or 6 digits. All PINs are allowed.
+
+What is the size of the theoretical password space? It is sufficient to give the formula with values set in. (1 point)
+
+### Answer
+$P = 10^4 + 10^5 + 10^6$
+In general $P = \sum_{l \in \{4,5,6\}} 10^l$, as each position has the 10 digits to choose from.
+
+## 5.3 User authentication
+Is the practical password space of user-chosen PINs as large as the theoretical one? Explain in 1-2 sentences. (1 point)
+
+### Answer
+No, it is much smaller. People choose predictable PINs such as 1234, birth years and patterns on the keypad, so an attacker tries those first.
+
+## 6.1 Human factors
+Which stage of the cyber kill chain does each of the following correspond to? a) The attacker finds out on LinkedIn who works in the finance department. b) An e-mail with an infected attachment is sent to one of them. c) The attacker copies the customer database. (1 point)
+
+### Answer
+a) Reconnaissance
+b) Delivery
+c) Actions on Objectives
+
+## 6.2 Human factors
+The e-mail addresses the employee by name and mentions a real project. What is this type of phishing called? (1 point)
+
+### Answer
+Spear phishing
+It is aimed at a specific person. Clone phishing instead copies a genuine e-mail and swaps the link or attachment.
+
+## 6.3 Human factors
+> ![](assets/attack-tree.png)
+
+The company introduces automatic screen lock after 2 minutes. Which branch of the attack tree does this countermeasure belong to, and is the attacker's goal prevented? Explain. (2 points)
+
+### Answer
+It belongs to the branch **Use an unlocked laptop in the office**.
+The goal is not prevented. The branches are alternatives, so the attacker can still log in with a stolen password or read the mails on the server. The lock also only helps after the 2 minutes.
+
+## 7.1 Privacy
+> Original dataset: ![](assets/table1-original.png)
+> Anonymised version: ![](assets/table2-anonymised.png)
+
+The second table is an anonymised version of the first. Which techniques were applied? (2 points)
+
+### Answer
+**Suppression:** the names (direct identifiers) are removed.
+**Generalisation:** age is replaced by the ranges 20-39 and 40-59, and the postcode is cut to its first two digits.
+All are non-perturbative.
+
+## 7.2 Privacy
+> ![](assets/table2-anonymised.png)
+
+Age and postcode are the quasi-identifiers. Which level of k-anonymity is reached? (1 point)
+
+### Answer
+k = 3
+Groups: 20-39/50\*\*: 4, 40-59/50\*\*: 3, 20-39/52\*\*: 4, 40-59/52\*\*: 3. The smallest group decides.
+
+## 7.3 Privacy
+> ![](assets/table2-anonymised.png)
+
+Diagnosis is the sensitive attribute. Which level of l-diversity is reached? (1 point)
+
+### Answer
+l = 1
+Everyone in the group 40-59/50\*\* has cancer. The other groups have 3 different diagnoses, but the least diverse group decides.
+
+## 7.4 Privacy
+> ![](assets/table2-anonymised.png)
+
+You know that your neighbour Karen is 44, lives in postcode 5000 and is in the dataset. What do you learn about her, although the dataset is k-anonymous? (1 point)
+
+### Answer
+That she has cancer. She must be in the group 40-59/50\*\*, where all three records have the same diagnosis.
+This is why k-anonymity alone is not enough, and l-diversity is needed.
+
+## 8.1 Firewalls, IDS & IPS
+The server 10.6.0.1 may only be reached with SSH (TCP port 22) from the administrators' network 192.0.2.0/24. Write the ACL rules for incoming traffic that achieve this, in the right order. (2 points)
+
+### Answer
+1. allow | src 192.0.2.0/24 | dst 10.6.0.1 | TCP | src port >1023 | dst port 22 | flag any
+2. deny | src any | dst 10.6.0.1 | TCP | src port any | dst port 22 | flag any
+The order matters, because the first matching rule is used. The other way round, the administrators would be blocked too.
+
+## 8.2 Firewalls, IDS & IPS
+What can a stateful packet filter do that a stateless one cannot? Explain in 1-2 sentences. (1 point)
+
+### Answer
+It keeps track of open connections, so it can let in only the packets that belong to a connection already established. A stateless filter judges each packet on its own, and can be fooled by e.g. a packet with the ACK flag set and no connection behind it.

@@ -332,6 +332,30 @@
         ]
       },
       {
+        "id": "general4-exam-style-a",
+        "title": "Practice Exam A by AI",
+        "year": 2026,
+        "file": "courses/AI510_CYBER/general4-exam-style-a/general4-exam-style-a.md",
+        "questions": 31,
+        "points": 31,
+        "formats": [
+          "open"
+        ],
+        "sources": []
+      },
+      {
+        "id": "general5-exam-style-b",
+        "title": "Practice Exam B by AI",
+        "year": 2026,
+        "file": "courses/AI510_CYBER/general5-exam-style-b/general5-exam-style-b.md",
+        "questions": 33,
+        "points": 33,
+        "formats": [
+          "open"
+        ],
+        "sources": []
+      },
+      {
         "id": "lecture01a-cybersecurity-fundamentals",
         "title": "Lecture 1a: Cybersecurity Fundamentals by AI",
         "year": 2026,
@@ -578,32 +602,6 @@
         "points": 25,
         "formats": [
           "single",
-          "open"
-        ],
-        "sources": []
-      },
-      {
-        "id": "general4-exam-style-a",
-        "title": "General 4: Exam Style A by AI",
-        "year": 2026,
-        "folder": "General quizzes",
-        "file": "courses/AI510_CYBER/general4-exam-style-a/general4-exam-style-a.md",
-        "questions": 8,
-        "points": 8,
-        "formats": [
-          "open"
-        ],
-        "sources": []
-      },
-      {
-        "id": "general5-exam-style-b",
-        "title": "General 5: Exam Style B by AI",
-        "year": 2026,
-        "folder": "General quizzes",
-        "file": "courses/AI510_CYBER/general5-exam-style-b/general5-exam-style-b.md",
-        "questions": 10,
-        "points": 10,
-        "formats": [
           "open"
         ],
         "sources": []
