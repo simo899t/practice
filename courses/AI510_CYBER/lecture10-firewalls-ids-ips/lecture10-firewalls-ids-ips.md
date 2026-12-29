@@ -1,226 +1,122 @@
 # Lecture 10: Firewalls, IDS & IPS by AI
 
-## Firewalls
-What is a firewall?
+## 1.1 Port scan trace
+> ![](assets/trace.png)
 
-- [x] A device or program that controls traffic between networks or hosts with differing security postures
-- [ ] A device or program that analyses system events and warns about attempts at unauthorised access
-- [ ] A decoy system that lures attackers away from critical systems and collects data about them
-- [ ] A server that hands out addresses to hosts and hides the internal ones from the outside
+What is the host 198.51.100.77 doing, and which stage of the cyber kill chain does it represent? (1 point)
 
-## Firewalls
-What is the difference between an external and an internal firewall?
+### Answer
+A port scan: it sends a SYN to one port after the other to find out which services are running. The stage is Reconnaissance.
 
-- [x] External protects from outside threats; internal protects from threats inside the network
-- [ ] External protects from threats inside the network; internal protects from outside threats
-- [ ] External is installed on the server; internal is installed on each of the client machines
-- [ ] External filters incoming traffic only; internal filters outgoing traffic only
+## 1.2 Port scan trace
+> ![](assets/trace.png)
 
-## Firewalls
-What is the core of zero trust?
+Which ports are open on 10.4.0.15? Explain how you know. (2 points)
 
-- [x] Nothing on the network is trusted by default, and each access is checked
-- [ ] Nothing outside of the network is trusted, but everything inside of it is
-- [ ] No employee is trusted, so all of their traffic is recorded and stored
-- [ ] No vendor is trusted, so all software has to be developed in-house
+### Answer
+**22 (SSH) and 443 (HTTPS).** They answer with SYN, ACK (packets 4 and 13).
+The closed ports 21, 23, 25 and 80 answer with RST, ACK.
 
-## Firewalls
-What can a stateless packet filter use for its decision?
+## 1.3 Port scan trace
+> ![](assets/trace.png)
 
-- [true] Source and destination IP address
-- [true] TCP/UDP port numbers
-- [true] TCP SYN and ACK bits
-- [false] Whether the packet belongs to an established connection
-  > That takes a stateful filter.
-- [false] The content of the HTTP request
-  > That takes an application gateway or a WAF.
+Is a complete TCP connection ever established? Explain. (1 point)
 
-## Firewalls
-A stateless filter blocks incoming TCP segments with ACK = 0. What does it achieve?
+### Answer
+No. The scanner answers the SYN, ACK with RST instead of ACK, so the three-way handshake is never completed.
 
-- [x] Outside clients cannot open connections in, but inside clients can still connect out
-- [ ] Inside clients cannot open connections out, but outside clients can still connect in
-- [ ] All TCP traffic in both directions is blocked, and only UDP traffic can get through
-- [ ] Only encrypted TCP connections can be opened, no matter which side starts them
+## 1.4 Port scan trace
+> ![](assets/trace.png)
 
-## Firewalls
-You want to block all outgoing web access over HTTP. Which rule?
+A stateless filter blocks all incoming TCP segments with ACK = 0. Which of the scanner's packets does it stop, and can internal clients still connect to external servers? (2 points)
 
-- [x] Drop all outgoing packets to any address, port 80
-- [ ] Drop all incoming packets with source port 25
-- [ ] Drop all incoming TCP SYN packets to port 80
-- [ ] Drop all outgoing packets from source port 80
+### Answer
+It stops all the **SYN** packets, so the scan does not work (the RST packets are then never sent).
+Internal clients can still connect: the external server's replies have ACK = 1 and are let in.
 
-## Firewalls
-A packet arrives with source port 80 and the ACK bit set, but nobody inside has opened a connection. What do the two filter types do?
+## 1.5 Port scan trace
+> ![](assets/trace.png)
 
-- [x] Stateless may let it in; stateful drops it
-- [ ] Stateless drops it; stateful may let it in
-- [ ] Both of them drop it, since ACK is set
-- [ ] Both of them let it in, since the port is 80
+Write an ACL firewall rule that blocks all TCP traffic from the scanner to the internal network 10.4.0.0/16. (1 point)
 
-## Firewalls
-How are the rules in an access control list applied?
+### Answer
+**In:** deny | src 198.51.100.77 | dst 10.4.0.0/16 | TCP | src port any | dst port any | flag any
 
-- [x] From top to bottom, and the first match decides
-- [ ] From bottom to top, and the last match decides
-- [ ] All at once, and the strictest rule decides
-- [ ] In random order, so attackers cannot guess it
+## 2.1 Firewalls
+> The internal network is 106.45.221.0/24, and the firewall is stateful.
 
-## Firewalls
-What is the purpose of a last rule that denies everything?
-
-- [x] Only explicitly permitted traffic gets through, so the system fails closed
-- [ ] The firewall is turned off when no other rule has been used for a while
-- [ ] Traffic that has already been allowed is checked once more before it passes
-- [ ] Attackers receive an error message, so that they give up on the network
-
-## Firewalls
-What does an application gateway do for e.g. telnet?
-
-- [x] Authorised users connect to the gateway, which sets up a second connection onwards
-- [ ] All users connect directly to the outside, and the gateway only logs the addresses
-- [ ] It encrypts the telnet session, so that the router's filter does not need to check it
-- [ ] It translates telnet commands to HTTP, so that they can pass through on port 80
-
-## Firewalls
-Which attacks is a web application firewall made for?
-
-- [x] SQL injection, XSS and request forgery
-- [ ] ARP poisoning and MAC spoofing
-- [ ] Smudge attacks and shoulder surfing
-- [ ] Hidden terminals and jamming
-
-## Firewalls
-What is an advantage of host-based firewalls?
-
-- [x] Rules can be tailored to the host, and they protect regardless of topology
-- [ ] One single firewall protects the whole network, so it is simple to manage
-- [ ] They stop DDoS attacks before the traffic reaches the company's uplink
-- [ ] They need no updates, because the host is already behind another firewall
-
-## Firewalls
-What is a limitation of firewalls?
-
-- [x] The router cannot know if a packet really comes from the claimed source address
-- [ ] The router cannot read port numbers, as they belong to the application layer
-- [ ] A firewall can only have a single rule for each of the networks it is connected to
-- [ ] A firewall can only be used on wired networks and not together with a wireless LAN
-
-## Firewalls
-What is SYN flooding?
-
-- [x] Many bogus TCP connections use up resources so real ones get none
-- [ ] Many large UDP packets fill up the link so that other traffic is lost
-- [ ] Many false ARP replies make hosts send traffic to the wrong machine
-- [ ] Many login attempts lock the accounts of all the users in a system
-
-## IDS & IPS
-What is the difference between an IDS and an IPS?
-
-- [x] An IDS detects and warns; an IPS also attempts to stop the activity
-- [ ] An IDS attempts to stop the activity; an IPS only detects and warns
-- [ ] An IDS runs on the hosts only; an IPS runs in the network only
-- [ ] An IDS uses signatures only; an IPS uses anomaly detection only
-
-## IDS & IPS
-What are the three logical components of an IDS?
-
-- [x] Sensors, analysers, user interface
-- [ ] Sensors, firewalls, honeypots
-- [ ] Signatures, rules, statistics
-- [ ] Hosts, network, controller
-
-## IDS & IPS
-What does deep packet inspection look at?
-
-- [x] The contents of the packets, e.g. for known attack strings
-- [ ] Only the header fields, but in all layers at the same time
-- [ ] The physical signal, e.g. for traces of an eavesdropper
-- [ ] The number of packets, e.g. for signs of high load
-
-## IDS & IPS
-What does it take to inspect HTTPS traffic?
-
-- [x] Extra root certificates on hosts and a man-in-the-middle for each connection
-- [ ] A faster firewall that is able to break the encryption while traffic passes
-- [ ] An agreement with each website to hand over their private key when asked
-- [ ] Nothing special, because only the headers are encrypted when using HTTPS
-
-## IDS & IPS
-What characterises a distributed or hybrid IDS?
-
-- [x] A central analyser combines data from several sensors, on hosts and in the network
-- [ ] Each sensor makes its own decision, and none of them share data with the others
-- [ ] The analysis is outsourced to many volunteers who each look at a small part
-- [ ] It switches between detecting and preventing attacks at randomly chosen times
-
-## IDS & IPS
-What is the main weakness of signature detection compared with anomaly detection?
-
-- [x] It only finds attacks that match known patterns
-- [ ] It has to learn what normal behaviour looks like
-- [ ] It cannot be used in antivirus products at all
-- [ ] It needs a central controller to be able to work
-
-## IDS & IPS
-A signature is made too short and general. What happens?
-
-- [x] More false alarms, since harmless data matches too
-- [ ] Fewer false alarms, since less data is compared
-- [ ] More missed attacks, since nothing matches at all
-- [ ] No change, since only the number of signatures counts
-
-## IDS & IPS
-Which statements about honeypots are true?
-
-- [true] Legitimate users have no reason to access them.
-- [true] Outbound traffic from one suggests that it has been compromised.
-- [true] They can keep an attacker busy while administrators respond.
-- [false] They should contain real customer data to look credible.
-  > The information is fabricated.
-
-## IDS & IPS
-What does an inline network-based IPS have that a NIDS does not?
-
-- [x] Authority to discard packets and tear down TCP connections
-- [ ] The ability to look at transport-layer header fields
-- [ ] A database of signatures for known attacks and viruses
-- [ ] A user interface that lets administrators see alarms
-
-## IDS & IPS
-What are false positives and false negatives in an IDS?
-
-- [x] Positive: harmless activity flagged. Negative: an attack goes undetected.
-- [ ] Positive: an attack goes undetected. Negative: harmless activity flagged.
-- [ ] Positive: an attack is flagged correctly. Negative: harmless activity is ignored.
-- [ ] Positive: two alarms for one attack. Negative: one alarm for two attacks.
-
-## Written
-> The protected network is 106.45.221.0/24, with a stateful firewall.
-
-Write the ACL entries that let internal clients use HTTPS on external servers and block everything else.
+Write the ACL entries that let internal clients use HTTPS on external servers and block everything else. (2 points)
 
 ### Answer
 **Out:** allow | src 106.45.221.0/24 | dst outside of 106.45.221.0/24 | TCP | src port >1023 | dst port 443 | flag any
-**In:** allow | src outside of 106.45.221.0/24 | dst 106.45.221.0/24 | TCP | src port 443 | dst port >1023 | flag ACK | check connection: yes
+**In:** allow | src outside of 106.45.221.0/24 | dst 106.45.221.0/24 | TCP | src port 443 | dst port >1023 | flag ACK | check connection
 **Last:** deny | all | all | all | all | all | all
 
-## Written
-Why are host-based and network-based firewalls used together?
+## 2.2 Firewalls
+> ACL from top to bottom: (1) allow | any → 10.1.1.10 | TCP | dst port 443. (2) deny | any → 10.1.1.0/24 | all. (3) allow | 10.1.1.0/24 → any | TCP. (4) deny | all. The filter is stateless.
+
+What happens to a) a packet from outside to 10.1.1.10 port 443, b) a packet from outside to 10.1.1.10 port 22, c) a packet from 10.1.1.20 to an external web server, and d) the web server's reply? (2 points)
 
 ### Answer
-Layered security. The network firewall protects everything behind it from outside threats. If it is bypassed, or the threat comes from inside, the host firewall is the next layer, with rules tailored to that host.
+a) Allowed by rule 1
+b) Dropped by rule 2
+c) Allowed by rule 3
+d) Dropped by rule 2, so internal clients never get replies
 
-## Written
-Why are false positives and false negatives both a problem?
+## 2.3 Firewalls
+> A packet arrives with source port 80 and the ACK bit set, but nobody inside has opened a connection.
 
-### Answer
-**False positives:** waste time, may block legitimate traffic and lead to alert fatigue, so real alarms are ignored.
-**False negatives:** attacks go unnoticed, and the organisation has a false sense of security.
-
-## Written
-What is deep packet inspection, and why is it a trade-off?
+What does a stateless and what does a stateful packet filter do with it? (1 point)
 
 ### Answer
-The content of packets is examined, not just headers, so attack strings and viruses can be found. Encrypted traffic must be decrypted by a man-in-the-middle with its own root certificate, which means that the organisation can read everything, including private data. Security is gained at the cost of privacy.
+The stateless filter may let it in, as it looks like a reply. The stateful filter drops it, because it does not belong to any known connection.
+
+## 2.4 Firewalls
+Why does an access control list usually end with a rule that denies everything? (1 point)
+
+### Answer
+Only traffic that has been explicitly allowed gets through. If something was forgotten, it is blocked rather than let in.
+
+## 2.5 Firewalls
+Why are host-based and network-based firewalls used together? (1 point)
+
+### Answer
+Layered security. The network firewall protects everything behind it. If it is bypassed, or the threat comes from inside, the host's own firewall is the next layer.
+
+## 2.6 Firewalls
+What is the core of zero trust? (1 point)
+
+### Answer
+No device or user is trusted just because it is on the internal network. Every access is checked.
+
+## 3.1 IDS & IPS
+What is the difference between an IDS and an IPS? (1 point)
+
+### Answer
+An IDS detects and warns. An IPS also tries to stop the activity, e.g. by dropping packets.
+
+## 3.2 IDS & IPS
+What is the difference between signature detection and anomaly detection? Give one weakness of each. (2 points)
+
+### Answer
+**Signature detection** compares traffic with known attack patterns. Weakness: it misses new attacks.
+**Anomaly detection** looks for deviations from normal behaviour. Weakness: more false alarms, as unusual is not always malicious.
+
+## 3.3 IDS & IPS
+Why are false positives and false negatives both a problem? (1 point)
+
+### Answer
+**False positives** waste time and lead to real alarms being ignored.
+**False negatives** are attacks that nobody notices.
+
+## 3.4 IDS & IPS
+What is deep packet inspection, and what does it take to use it on HTTPS traffic? (1 point)
+
+### Answer
+Examining the contents of packets, not just the headers. For HTTPS, the organisation must decrypt the traffic as a man-in-the-middle, with its own root certificate on the hosts. This is a cost to privacy.
+
+## 3.5 IDS & IPS
+What is a honeypot, and why is every contact with it suspicious? (1 point)
+
+### Answer
+A decoy system with made-up data. Legitimate users have no reason to use it, so anyone who does is likely an attacker.

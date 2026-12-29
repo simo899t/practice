@@ -232,7 +232,7 @@ What modification is necessary to achieve 3-anonymity, if only non-perturbative 
 
 ### Answer
 Suppress the gender for all entries in IT and HR.
-The groups are then Sales/F: 3, Sales/M: 3, IT/\*: 5, HR/\*: 3, so k = 3.
+The groups are then Sales/F: 3, Sales/M: 3, IT: 5, HR: 3, so k = 3.
 Suppressing the gender in the whole table also works, but loses more information.
 
 ## 7.4 Privacy

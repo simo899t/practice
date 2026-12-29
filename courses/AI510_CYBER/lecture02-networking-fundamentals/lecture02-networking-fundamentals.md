@@ -1,199 +1,130 @@
 # Lecture 2: Networking Fundamentals by AI
 
-## Networking Basics
-What is found at the network edge?
+## 1.1 Traceroute trace
+> ![](assets/trace.png)
 
-- [x] The hosts
-- [ ] The backbone routers
-- [ ] The Internet Exchange Points
-- [ ] The tier-1 ISPs
-
-## Networking Basics
-Circuit switching differs from packet switching in that it…
-
-- [x] reserves a dedicated end-to-end path for the whole session
-- [ ] shares link resources dynamically between all senders
-- [ ] handles bursty traffic with the least wasted capacity
-- [ ] drops packets whenever a router buffer is full
-
-## Networking Basics
-What usually causes packet loss in the network core?
-
-- [x] Router buffers fill up during congestion, so excess packets are dropped
-- [ ] Routers forget the connection state of long-running sessions
-- [ ] The transmission delay exceeds the propagation delay on a link
-- [ ] Packets take different routes and arrive in the wrong order
-
-## Networking Basics
-Which set lists Cerf and Kahn's internetworking principles?
-
-- [x] Minimalism/autonomy, best effort, stateless routing, decentralised control
-- [ ] Guaranteed delivery, central control, stateful routing, encryption
-- [ ] Minimalism, guaranteed bandwidth, authentication, stateless routing
-- [ ] Autonomy, circuit reservation, best effort, central control
-
-## Networking Basics
-A 10 Kbit packet is sent over a 100 Mbit/s link. What is the transmission delay?
-
-- [x] 0.1 ms
-  > $L/R = 10^4 / 10^8 = 10^{-4}$ s.
-- [ ] 1 ms
-- [ ] 0.01 ms
-- [ ] 10 ms
-
-## Networking Basics
-Which delay depends on the physical length of the link?
-
-- [x] Propagation delay
-  > Length divided by propagation speed, $d/s$.
-- [ ] Transmission delay
-  > This is $L/R$: packet length over link rate.
-- [ ] Queueing delay
-- [ ] Processing delay
-
-## Networking Basics
-The links on a path have rates 100, 900 and 500 Mbit/s. What is the bottleneck rate?
-
-- [x] 100 Mbit/s
-- [ ] 500 Mbit/s
-- [ ] 900 Mbit/s
-- [ ] 1500 Mbit/s
-
-## Networking Basics
-Forwarding vs. routing: which is right?
-
-- [x] Forwarding is a local move from input to output link; routing determines the end-to-end path
-- [ ] Forwarding determines the end-to-end path; routing is a local move from input to output link
-- [ ] Forwarding is done by hosts at the edge; routing is done by switches inside a single LAN
-- [ ] Forwarding applies to TCP segments only; routing applies to UDP segments only
-
-## Networking Basics
-What is encapsulation?
-
-- [x] Wrapping data in a layer's own header before handing it to the next layer
-- [ ] Encrypting the payload so that lower layers cannot read its content
-- [ ] Splitting a large file into equally sized chunks at the application
-- [ ] Combining several physical links into one faster logical link
-
-## Network Attacks & STRIDE
-Match packet sniffing, IP spoofing and denial of service to STRIDE.
-
-- [x] Information disclosure, Spoofing, Denial of service
-- [ ] Tampering, Repudiation, Denial of service
-- [ ] Spoofing, Information disclosure, Elevation of privilege
-- [ ] Information disclosure, Tampering, Repudiation
-
-## Network Attacks & STRIDE
-What is IP spoofing?
-
-- [x] Injecting packets with a false source address
-- [ ] Reading packets that pass on a shared medium
-- [ ] Flooding a server until it cannot respond
-- [ ] Scanning a host to find which ports are open
-
-## Structure & Layers
-What are the five layers of the Internet protocol stack, from the top?
-
-- [x] Application, Transport, Network, Link, Physical
-- [ ] Application, Network, Transport, Link, Physical
-- [ ] Transport, Application, Network, Physical, Link
-- [ ] Application, Transport, Link, Network, Physical
-
-## Structure & Layers
-What is the data unit called at the transport, network and link layers?
-
-- [x] Segment, datagram, frame
-- [ ] Datagram, segment, frame
-- [ ] Frame, datagram, segment
-- [ ] Segment, frame, datagram
-
-## Structure & Layers
-On which layer do these protocols belong: DNS, UDP, IP, Ethernet?
-
-- [x] Application, Transport, Network, Link
-- [ ] Network, Transport, Network, Physical
-- [ ] Application, Network, Transport, Link
-- [ ] Transport, Transport, Link, Physical
-
-## Structure & Layers
-What does a protocol define?
-
-- [x] Format and order of messages, and the actions taken on sending or receiving them
-- [ ] Speed and price of a connection, and the penalties if the provider fails to deliver
-- [ ] Type and length of the cables, and the voltage used for sending ones and zeros
-- [ ] Names and roles of the users, and the resources each of them is allowed to access
-
-## Structure & Layers
-Cable or DSL: which statement is right?
-
-- [x] Cable is shared access; DSL has a dedicated line to the central office
-- [ ] Cable has a dedicated line to the central office; DSL is shared access
-- [ ] Both are shared with the neighbours all the way to the Internet provider
-- [ ] Both are dedicated lines, and upstream and downstream are always equal
-
-## Structure & Layers
-Why do content providers such as Google run their own networks and nodes?
-
-- [x] To be closer to the customer
-- [ ] To avoid using the IP protocol
-- [ ] To replace all of the tier-1 ISPs
-- [ ] To make packet loss impossible
-
-## Performance
-A packet must cross 3 links with store-and-forward. L = 12,000 bits and R = 10 Mbit/s on each. What is the total transmission delay?
-
-- [x] 3.6 ms
-  > 1.2 ms per link, and the whole packet must arrive before it is sent on.
-- [ ] 1.2 ms
-- [ ] 0.4 ms
-- [ ] 36 ms
-
-## Performance
-The arrival rate of bits La/R exceeds 1. What happens to the queue?
-
-- [x] It grows without bound, until packets are dropped
-- [ ] It stays at a constant length, as service keeps up
-- [ ] It empties, because the router speeds up its link
-- [ ] It is moved over to another router automatically
-
-## Performance
-A caravan of 10 cars passes a toll booth at 12 s per car, then drives 100 km at 100 km/h. When is it lined up before the next booth?
-
-- [x] After 62 minutes
-  > 120 s "transmission" + 1 hour "propagation".
-- [ ] After 60 minutes
-- [ ] After 72 minutes
-- [ ] After 70 minutes
-
-## Performance
-Ten connections share a 1 Gbit/s backbone link fairly. Each client has 200 Mbit/s and each server 300 Mbit/s. What is the throughput per connection?
-
-- [x] 100 Mbit/s
-  > min(300, 200, 1000/10).
-- [ ] 200 Mbit/s
-- [ ] 300 Mbit/s
-- [ ] 1 Gbit/s
-
-## Performance
-How does traceroute find router i on the path?
-
-- [x] It sends packets with TTL i, and router i replies when the TTL expires
-- [ ] It asks the DNS server for a list of all routers between the two hosts
-- [ ] It sends one large packet, which each router signs before passing it on
-- [ ] It logs on to each router and reads the forwarding table it finds there
-
-## Written
-Why are there security problems in all layers of the Internet? Refer to its original design.
+What type of message is the selected packet, and which device sent it? (1 point)
 
 ### Answer
-The Internet was designed for "a group of mutually trusting users attached to a transparent network". Security was not a goal, so there was no built-in authentication, encryption or integrity check. Protocol designers have been catching up since, layer by layer. The open, decentralised, stateless design makes it scalable and resilient, but also makes spoofing, sniffing and DoS possible.
+An ICMP message, Time-to-live exceeded, sent by the router 10.20.0.1.
 
-## Written
-Describe encapsulation for a web request, from the browser until it leaves the computer.
+## 1.2 Traceroute trace
+> ![](assets/trace.png)
+
+Why did the device send this message? (1 point)
 
 ### Answer
-The application creates an HTTP message.
-The transport layer adds a TCP header: a **segment**.
-The network layer adds an IP header: a **datagram**.
-The link layer adds its header (and trailer): a **frame**.
-The physical layer sends the bits. The receiver unpacks in the opposite order.
+The TTL of the client's packet reached 0 at this router, so the router dropped it and told the sender.
+
+## 1.3 Traceroute trace
+> ![](assets/trace.png)
+
+The client runs traceroute. Explain how it uses the TTL field to find the routers on the path. (1 point)
+
+### Answer
+It sends packets with TTL 1, 2, 3 and so on. Router number i drops the packet with TTL i and replies, which reveals its address and the round-trip time.
+
+## 1.4 Traceroute trace
+> ![](assets/trace.png)
+
+How many routers are there between the client and the destination? (1 point)
+
+### Answer
+3 routers: 192.168.0.1, 10.20.0.1 and 198.51.100.9.
+Packet 8 comes from the destination 203.0.113.200 itself.
+
+## 1.5 Traceroute trace
+> ![](assets/trace.png)
+
+What is the round-trip time to the router that sent the selected packet? (1 point)
+
+### Answer
+9.8 ms
+Packet 4 minus packet 3: 0.011400 − 0.001600 = 0.0098 s.
+
+## 2.1 Structure of the Internet
+What is the difference between circuit switching and packet switching? Explain in 1-2 sentences. (1 point)
+
+### Answer
+Circuit switching reserves a dedicated end-to-end path for the whole session. In packet switching, data is split into packets that share the links, and no resources are reserved.
+
+## 2.2 Structure of the Internet
+What is the difference between forwarding and routing? (1 point)
+
+### Answer
+Forwarding is local: moving a packet from a router's input link to the right output link. Routing determines the whole path from source to destination.
+
+## 2.3 Structure of the Internet
+Name two of Cerf and Kahn's internetworking principles, and explain each briefly. (1 point)
+
+### Answer
+Two of these:
+**Minimalism, autonomy:** networks can be connected without internal changes.
+**Best effort:** delivery is not guaranteed.
+**Stateless routing:** routers do not keep track of connections.
+**Decentralised control:** nobody controls the whole network.
+
+## 2.4 Structure of the Internet
+Why are there security problems in all layers of the Internet? Refer to its original design. (1 point)
+
+### Answer
+It was designed for a group of users who trusted each other, so authentication, encryption and integrity checks were not built in. Protocol designers have been catching up since.
+
+## 3.1 Layers
+Name the five layers of the Internet protocol stack from the top, with one protocol or technology for each of the top four. (2 points)
+
+### Answer
+**Application:** HTTP or DNS
+**Transport:** TCP or UDP
+**Network:** IP
+**Link:** Ethernet or WiFi
+**Physical:** bits on the wire
+
+## 3.2 Layers
+What is the data unit called at the transport, network and link layers? (1 point)
+
+### Answer
+Segment, datagram, frame
+
+## 3.3 Layers
+Describe encapsulation for a web request, from the browser until it leaves the computer. (1 point)
+
+### Answer
+The application creates an HTTP message. TCP adds its header (segment), IP adds its header (datagram), and the link layer adds its header and trailer (frame). The receiver unpacks in the opposite order.
+
+## 4.1 Performance
+What are the four sources of delay in a router, and which one varies the most? (1 point)
+
+### Answer
+Processing, queueing, transmission and propagation delay. Queueing delay varies the most, as it depends on the load.
+
+## 4.2 Performance
+A 10 Kbit packet is sent over a 100 Mbit/s link. What is the transmission delay? (1 point)
+
+### Answer
+$\frac{L}{R} = \frac{10^4}{10^8} = 10^{-4}$ s = 0.1 ms
+
+## 4.3 Performance
+> A packet of 12,000 bits crosses 3 links of 10 Mbit/s each, with store-and-forward.
+
+What is the total transmission delay? (1 point)
+
+### Answer
+$3 \cdot \frac{12{,}000}{10^7} = 3.6$ ms
+Each router must receive the whole packet before sending it on.
+
+## 4.4 Performance
+> Ten connections share a 1 Gbit/s backbone link fairly. Each client has a 200 Mbit/s link and each server a 300 Mbit/s link.
+
+What throughput does each connection get, and where is the bottleneck? (1 point)
+
+### Answer
+100 Mbit/s. The backbone is the bottleneck: min(200, 300, 1000/10) = 100.
+
+## 5.1 Attacks
+Which STRIDE category does each belong to? a) Packet sniffing. b) IP spoofing. c) A flooding attack. (1 point)
+
+### Answer
+a) Information disclosure
+b) Spoofing
+c) Denial of service

@@ -1,175 +1,121 @@
 # General 2: Attacks & Defences by AI
 
-## Find the Attack
-You open sdu.dk, but land on a copy with a different IP address. The address bar shows sdu.dk. What is the most likely cause?
+## 1.1 Attack trace
+> ![](assets/trace.png)
 
-- [x] DNS cache poisoning
-- [ ] SQL injection
-- [ ] A smudge attack
-- [ ] A trawling attack
-
-## Find the Attack
-On the café's WiFi, all traffic to the gateway suddenly goes through a stranger's laptop. What is the most likely cause?
-
-- [x] ARP poisoning
-- [ ] SYN flooding
-- [ ] DNSSEC
-- [ ] Clone phishing
-
-## Find the Attack
-Thousands of accounts are tried once each, with passwords from another website's leak. What is it?
-
-- [x] Password stuffing
-- [ ] Brute force
-- [ ] Shoulder surfing
-- [ ] Rainbow table
-
-## Find the Attack
-Thousands of accounts at an arbitrary service are tried with "123456" and "password". What is it?
-
-- [x] A trawling attack
-- [ ] Password stuffing
-- [ ] A mask attack
-- [ ] A replay attack
-
-## Find the Attack
-An attacker records an encrypted payment message and sends it again. What stops it?
-
-- [x] Sequence numbers or nonces
-- [ ] A longer encryption key
-- [ ] A stronger hash function
-- [ ] A digital certificate
-
-## Find the Attack
-A server answers small requests with large replies, and the sender address is forged to be the victim's. What is it?
-
-- [x] An amplified DDoS attack using IP spoofing
-- [ ] A man-in-the-middle attack using ARP
-- [ ] A truncation attack against TLS
-- [ ] A model extraction attack
-
-## Find the Attack
-Someone tailgates an employee through a locked door, carrying a stack of pizza boxes. What is it?
-
-- [x] Social engineering
-- [ ] A side-channel attack
-- [ ] Privilege escalation
-- [ ] Packet sniffing
-
-## Find the Attack
-An attacker leaves a USB stick in your car park with the label "Salaries 2026". Which strategy is used?
-
-- [x] Curiosity
-- [ ] Authority
-- [ ] Time pressure
-- [ ] Fear
-
-## Choose the Defence
-What helps against an attacker who has stolen the database of password hashes?
-
-- [true] A unique salt per password
-- [true] argon2 rather than SHA-256
-- [true] A pepper stored somewhere else
-- [false] Rate limiting on the login page
-  > The attacker does not use the login page.
-
-## Choose the Defence
-What helps against guessing through the login page?
-
-- [true] Rate limiting
-- [true] Risk-based authentication
-- [true] A blocklist of common passwords
-- [false] Salting the hashes
-  > It only helps against offline guessing.
-
-## Choose the Defence
-A user reuses their password everywhere. Which single measure solves the most?
-
-- [x] A password manager with unique passwords for each account
-- [ ] Changing the reused password every month
-- [ ] Adding an exclamation mark at the end of the password
-- [ ] Writing the password on a note that is kept at home
-
-## Choose the Defence
-Which measure protects against a phishing page that forwards your login in real time?
-
-- [x] Passkeys, as the signature is tied to the domain
-- [ ] A longer password, as it takes more time to guess
-- [ ] An SMS code, as it is only sent to your own phone
-- [ ] A CAPTCHA, as the page has to be used by a human
-
-## Choose the Defence
-You want to stop spoofed mails that claim to come from your domain. What do you set up?
-
-- [x] SPF, DKIM and DMARC
-- [ ] IMAP, SMTP and HTTP
-- [ ] WPA3, RADIUS and WEP
-- [ ] AH, ESP and IKE
-
-## Choose the Defence
-You want to know if anybody is snooping around on your internal network. What is best suited?
-
-- [x] A honeypot, since no one has a legitimate reason to contact it
-- [ ] A stateless packet filter, since it remembers all the connections
-- [ ] A password policy, since it shows which users have been guessing
-- [ ] A NAT router, since it logs the content of every single datagram
-
-## Choose the Defence
-An employee's laptop is infected and tries to reach other machines inside the network. What limits the damage?
-
-- [x] Internal firewalls and zero trust
-- [ ] An external firewall alone
-- [ ] A longer WiFi password
-- [ ] HTTPS on the public website
-
-## Choose the Defence
-Which protection goal is primarily affected?
-
-- [true] Ransomware encrypts all files: availability
-- [true] A man in the middle changes an amount: integrity
-- [true] A password is sniffed on open WiFi: confidentiality
-- [false] A DDoS attack hits a website: confidentiality
-  > It affects availability.
-
-## Choose the Defence
-Which STRIDE category does each belong to?
-
-- [true] Forged sender in an e-mail: Spoofing
-- [true] Deleting log files to deny one's actions: Repudiation
-- [true] Reading others' medical records: Information disclosure
-- [false] Saturating a network link: Tampering
-  > It is denial of service.
-
-## Written
-> A municipality is attacked. An employee opens an attachment "invoice.pdf.exe" from a mail resembling a known supplier's. The malware exploits an unpatched Windows flaw, gains administrator rights, connects to an external server and, two days later, copies 40,000 citizens' CPR numbers.
-
-Map the course of events to the cyber kill chain.
+What does the server 10.4.0.80 answer to the SYN packets, and which packet of the handshake never arrives? (1 point)
 
 ### Answer
-**Reconnaissance:** the attacker finds out which suppliers the municipality uses.
-**Weaponisation:** malware is built for the known flaw and disguised as an invoice.
+It answers with SYN, ACK. The final ACK from the clients never arrives.
+
+## 1.2 Attack trace
+> ![](assets/trace.png)
+
+Which attack does the trace show, and which protection goal does it violate? (2 points)
+
+### Answer
+**SYN flooding**, a denial-of-service attack. Every SYN makes the server reserve resources for a half-open connection, until there are none left for real clients.
+It violates **availability**.
+
+## 1.3 Attack trace
+> ![](assets/trace.png)
+
+The packets come from many different IP addresses. Give two possible explanations. (1 point)
+
+### Answer
+1. The attacker forges the source addresses (IP spoofing).
+2. Many infected machines take part (a distributed attack, DDoS).
+
+## 1.4 Attack trace
+> ![](assets/trace.png)
+
+Why does it not help much to block the source addresses with a firewall rule? (1 point)
+
+### Answer
+The addresses keep changing. If they are forged, the rule may also block innocent users who really have them.
+
+## 2.1 Find the attack
+What is the most likely attack? a) You type sdu.dk, but land on a copy with a different IP address, while the address bar shows sdu.dk. b) On a café's WiFi, all traffic to the gateway suddenly goes through a stranger's laptop. (1 point)
+
+### Answer
+a) DNS cache poisoning
+b) ARP poisoning
+
+## 2.2 Find the attack
+What is the attack called? a) Thousands of accounts are tried once each, with passwords leaked from another website. b) Thousands of accounts are tried with "123456". (1 point)
+
+### Answer
+a) Password stuffing
+b) A trawling attack
+
+## 2.3 Find the attack
+A server answers small requests with large replies, and the sender's address is forged to be the victim's. Explain the attack. (1 point)
+
+### Answer
+An amplification attack (DDoS). The large replies go to the victim, so the attacker can overload it with little traffic of their own.
+
+## 2.4 Find the attack
+Which protection goal is primarily violated? a) Ransomware encrypts all files. b) A man in the middle changes an amount. c) A password is read on an open WiFi. (1 point)
+
+### Answer
+a) Availability
+b) Integrity
+c) Confidentiality
+
+## 3.1 Choose the defence
+A database of password hashes has been stolen. Name two measures that would have made it harder to guess the passwords, and one that makes no difference here. (2 points)
+
+### Answer
+**Helps:** a slow hash such as argon2, and a unique salt per password (or a pepper stored elsewhere).
+**Makes no difference:** limiting the login attempts, as the attacker does not use the login page.
+
+## 3.2 Choose the defence
+> A phishing page forwards your password and your one-time code to the real site in real time.
+
+Which authentication method withstands this, and why? (1 point)
+
+### Answer
+Passkeys. The signature includes the domain, so what is signed on the fake site is not valid on the real one.
+
+## 3.3 Choose the defence
+An attacker records an encrypted payment message and sends it again. What is this attack called, and what stops it? (1 point)
+
+### Answer
+A replay attack. Sequence numbers or nonces reveal that the message has already been used.
+
+## 3.4 Choose the defence
+An employee's laptop is infected and tries to reach other machines on the internal network. The external firewall does not see the traffic. What limits the damage? (1 point)
+
+### Answer
+Internal and host-based firewalls, and zero trust, where every access is checked even inside the network.
+
+## 4.1 Case: the municipality
+> An employee opens the attachment "invoice.pdf.exe" from a mail that resembles a known supplier's. The malware exploits an unpatched Windows flaw, gains administrator rights, connects to an external server and, two days later, copies 40,000 citizens' CPR numbers.
+
+Map the course of events to the cyber kill chain. (2 points)
+
+### Answer
+**Reconnaissance:** finding out which suppliers the municipality uses.
+**Weaponisation:** building the malware and disguising it as an invoice.
 **Delivery:** the mail with the attachment.
-**Exploitation:** the file is run and the flaw is exploited, giving administrator rights.
+**Exploitation:** the file is run and the flaw is exploited.
 **Installation:** the malware settles in, so it is still there two days later.
 **Command & Control:** the connection to the external server.
 **Actions on Objectives:** the CPR numbers are copied.
 
-## Written
-> Same attack: a mail with "invoice.pdf.exe", an unpatched flaw, administrator rights, a connection out and theft of 40,000 CPR numbers.
+## 4.2 Case: the municipality
+> Same attack: a mail with "invoice.pdf.exe", an unpatched flaw, administrator rights, a connection to an external server and theft of 40,000 CPR numbers.
 
-Suggest one countermeasure at each of four different stages, and explain why one is not enough.
+Suggest one countermeasure for three different stages. Why is one not enough? (2 points)
 
 ### Answer
-**Delivery:** mail filter that blocks executable attachments, plus SPF/DKIM/DMARC.
-**Exploitation:** patching; employees without administrator rights.
+**Delivery:** a mail filter that blocks executable attachments.
+**Exploitation:** patching, and employees without administrator rights.
 **Command & Control:** firewall rules for outgoing traffic, and an IDS.
-**Actions on Objectives:** encryption, access control and data minimisation.
-Each measure can fail (Swiss cheese model). With layered security, the attacker must get through all of them.
+Every measure can fail. With several layers, the attacker has to get through all of them (Swiss Cheese Model).
 
-## Written
-Which protection goals and which privacy threats are affected when 40,000 CPR numbers are stolen? What does it mean that a CPR number is a direct identifier?
+## 4.3 Case: the municipality
+What does it mean that a CPR number is a direct identifier? (1 point)
 
 ### Answer
-**Confidentiality** is breached, and integrity could be too, since the attacker had administrator rights.
-**Privacy:** identity disclosure and data disclosure, with a risk of identity theft and linking to other datasets.
-A direct identifier points to one person on its own, with no need for additional information. Quasi-identifiers only do so in combination.
+It points to one person on its own. Quasi-identifiers only do so in combination.

@@ -1,305 +1,132 @@
 # Lecture 5a: Network Layer by AI
 
-## Inside a Router
-Which time frames fit the two planes of a router?
-
-- [x] Data plane: nanoseconds. Control plane: milliseconds.
-- [ ] Data plane: milliseconds. Control plane: nanoseconds.
-- [ ] Data plane: seconds. Control plane: microseconds.
-- [ ] Both planes: milliseconds, since both run in software.
-
-## Inside a Router
-A forwarding table has entries for 200.23.16.0/20 → link 1 and 200.23.18.0/23 → link 2. Where does a packet to 200.23.19.7 go?
-
-- [x] Link 2
-  > Both match (the /23 covers 200.23.18.0 to 200.23.19.255), and the longest prefix wins.
-- [ ] Link 1
-- [ ] Both links
-- [ ] It is dropped
-
-## Inside a Router
-And a packet to 200.23.20.9, with the same table?
-
-- [x] Link 1
-  > Outside the /23, but inside the /20 (200.23.16.0 to 200.23.31.255).
-- [ ] Link 2
-- [ ] Both links
-- [ ] It is dropped
-
-## Inside a Router
-Which switching fabric is limited by two system-bus crossings per datagram?
-
-- [x] Switching via memory
-- [ ] Switching via a bus
-- [ ] Switching via a crossbar
-- [ ] Multistage switching
-
-## Inside a Router
-What is head-of-the-line blocking at an input port?
-
-- [x] A blocked datagram at the front of the queue holds back those behind it
-- [ ] A high-priority datagram jumps the queue and delays all of the others
-- [ ] A corrupt datagram has to be corrected before the port can continue
-- [ ] A full output buffer makes the router discard the oldest datagram
-
-## Inside a Router
-What does tail drop do?
-
-- [x] Drops the arriving packet when the buffer is full
-- [ ] Drops the oldest packet when the buffer is full
-- [ ] Drops the packet with the lowest priority class
-- [ ] Drops the last fragment of a large datagram
-
-## Inside a Router
-Which scheduling policy guarantees each class a minimum share of bandwidth by weight?
-
-- [x] Weighted fair queueing
-- [ ] First come, first served
-- [ ] Priority scheduling
-- [ ] Round robin
-
-## Inside a Router
-Which statements about scheduling are true?
-
-- [true] FCFS is also known as FIFO.
-- [true] Priority scheduling uses FCFS within a class.
-- [false] Round robin always empties one class queue before moving to the next.
-  > It sends one packet per class in turn.
-
-## Inside a Router
-Why did the EU court rule against zero-rating certain streaming services in mobile plans?
-
-- [x] It breaks net neutrality: services left out are at a systematic disadvantage
-- [ ] It breaks the GDPR: providers have to inspect the content of each customer
-- [ ] It breaks best effort: streaming must not be given guaranteed bandwidth
-- [ ] It breaks copyright: streaming data must be counted for royalty payments
-
-## IPv4 & Addressing
-How long are IPv4 and IPv6 addresses?
-
-- [x] 4 bytes and 16 bytes
-- [ ] 4 bytes and 8 bytes
-- [ ] 6 bytes and 16 bytes
-- [ ] 32 bytes and 128 bytes
-  > Those are the lengths in bits.
-
-## IPv4 & Addressing
-What happens to the TTL field at each router?
-
-- [x] It is decremented by one
-- [ ] It is reset to its start value
-- [ ] It is set to the time in seconds
-- [ ] It is only read, never changed
-
-## IPv4 & Addressing
-An IPv4 datagram has total length 56 bytes and a 20-byte header. How big is the payload?
-
-- [x] 36 bytes
-- [ ] 56 bytes
-- [ ] 76 bytes
-- [ ] 28 bytes
-
-## IPv4 & Addressing
-How many bits are left for the host part in 200.23.16.0/23?
-
-- [x] 9
-  > 32 − 23.
-- [ ] 23
-- [ ] 8
-- [ ] 11
-
-## IPv4 & Addressing
-What is an IP address assigned to?
-
-- [x] An interface
-  > A router typically has several interfaces, and so several addresses.
-- [ ] A host as a whole
-- [ ] A running process
-- [ ] A physical link
-
-## DHCP & NAT
-What is the full DHCP message order?
-
-- [x] Discover → Offer → Request → ACK
-- [ ] Request → Offer → Discover → ACK
-- [ ] Discover → Request → Offer → ACK
-- [ ] Offer → Discover → ACK → Request
-
-## DHCP & NAT
-Why does DHCP run over UDP and not TCP?
-
-- [x] Without an address, the client cannot do a TCP handshake
-- [ ] UDP delivers the messages reliably and in the right order
-- [ ] TCP cannot be used between two hosts on the same subnet
-- [ ] UDP encrypts the address so that others cannot take it
-
-## DHCP & NAT
-Besides an IP address, what can DHCP hand out?
-
-- [x] First-hop router, DNS server and network mask
-- [ ] MAC address, port number and hostname
-- [ ] Encryption key, SPI and sequence number
-- [ ] Public key, certificate and cipher suite
-
-## DHCP & NAT
-What does a NAT router do with an outgoing datagram?
-
-- [x] Replaces source IP and port with the NAT IP and a new port, and stores the pair
-- [ ] Replaces destination IP and port with the NAT IP and a new port, and stores the pair
-- [ ] Encrypts source IP and port, and stores the encryption key in its table
-- [ ] Wraps the datagram in a new datagram, and stores the original header
-
-## DHCP & NAT
-Which statements about NAT are true?
-
-- [true] Hosts can be renumbered locally without telling the outside world.
-- [true] It is criticised because a network-layer device changes port numbers.
-- [false] Each local device needs its own public IPv4 address.
-  > They all share one.
-- [false] 10.0.0.0/8 addresses are globally routable.
-  > It is private address space.
-
-## IPv6
-What did IPv6 leave out compared with the IPv4 header?
-
-- [x] Checksum, fragmentation fields and options
-- [ ] Source address, destination address and version
-- [ ] Hop limit, flow label and payload length
-- [ ] Priority, next header and hop limit
-
-## IPv6
-How long is the IPv6 header?
-
-- [x] Fixed at 40 bytes
-- [ ] Fixed at 20 bytes
-- [ ] Variable, 20 to 60 bytes
-- [ ] Variable, 40 to 80 bytes
-
-## IPv6
-How does IPv6 traffic cross a stretch of IPv4-only routers?
-
-- [x] Tunnelling: the IPv6 datagram is the payload of an IPv4 datagram
-- [ ] Translation: each router rewrites the IPv6 header as an IPv4 header
-- [ ] Flag day: all routers on the path are switched over at the same time
-- [ ] Fallback: the IPv6 datagram is sent as a plain Ethernet broadcast
-
-## IPv6
-Why is IP called the "thin waist" of the Internet?
-
-- [x] It is the one network-layer protocol, with many protocols above and below
-- [ ] It has the smallest header of all the protocols in the protocol stack
-- [ ] It is the slowest layer and so the bottleneck for most applications
-- [ ] It is the layer with the fewest known vulnerabilities and attacks
-
-## IPsec
-What does ESP provide that AH does not?
-
-- [x] Confidentiality
-- [ ] Data integrity
-- [ ] Source authentication
-- [ ] Replay detection
-
-## IPsec
-What is protected in IPsec tunnel mode?
-
-- [x] The entire datagram, which is put inside a new one with a new IP header
-- [ ] Only the payload, while the original IP header stays readable
-- [ ] Only the original IP header, while the payload stays readable
-- [ ] The Ethernet frame, including the source and destination MAC
-
-## IPsec
-Which statement about security associations is right?
-
-- [x] They are directional, so two-way traffic needs one per direction
-- [ ] They are bidirectional, so one is enough for two-way traffic
-- [ ] They are stateless, so the endpoints store nothing about them
-- [ ] They are per packet, so each datagram negotiates a new one
-
-## IPsec
-SPD vs. SAD: which is right?
-
-- [x] SPD defines what to do; SAD defines how to do it
-- [ ] SPD defines how to do it; SAD defines what to do
-- [ ] SPD stores used sequence numbers; SAD stores passwords
-- [ ] SPD is used by senders; SAD is used by routers in between
-
-## IPsec
-What are IPsec sequence numbers for?
-
-- [x] Detecting replayed packets
-- [ ] Reassembling fragments in order
-- [ ] Counting bytes for flow control
-- [ ] Choosing the security association
-  > That is the job of the SPI.
-
-## IPsec
-What is IKE for?
-
-- [x] Authenticating the peers and setting up SAs automatically, using PSK or PKI
-- [ ] Encrypting each datagram with a new public key, using PSK or PKI
-- [ ] Assigning IP addresses to VPN clients automatically, using UDP
-- [ ] Translating private addresses to public ones at the VPN gateway
-
-## Subnets & Forwarding (from the Q&A)
-How many usable addresses are there in 200.23.16.0/23?
-
-- [x] 510
-  > $2^{32-23} - 2 = 512 - 2$. Network and broadcast address cannot be used.
-- [ ] 512
-- [ ] 254
-- [ ] 1022
-
-## Subnets & Forwarding (from the Q&A)
-How many usable addresses are there in a /18?
-
-- [x] 16,382
-  > $2^{14} - 2$
-- [ ] 16,384
-- [ ] 32,766
-- [ ] 8,190
-
-## Subnets & Forwarding (from the Q&A)
-How many usable addresses are there in a /26?
-
-- [x] 62
-  > $2^{6} - 2$
-- [ ] 64
-- [ ] 30
-- [ ] 126
-
-## Subnets & Forwarding (from the Q&A)
-> Forwarding table: 200.23.16.0/20 → port 0, 200.23.18.0/23 → port 1, 200.23.18.128/25 → port 2, default → port 3.
-
-The router uses longest prefix matching. Which statements are correct?
-
-- [true] 200.23.18.130 goes to port 2.
-  > The /25 covers .128 to .255.
-- [true] 200.23.19.7 goes to port 1.
-  > The /23 covers 18.0 to 19.255.
-- [false] 200.23.18.42 goes to port 2.
-  > Port 1: .42 is outside the /25, but inside the /23.
-- [true] 8.8.8.8 goes to port 3.
-  > Only the default matches.
-- [false] 200.23.16.200 goes to port 1.
-  > Port 0: only the /20 matches.
-
-## Written
+## 1.1 DHCP trace
+> ![](assets/trace.png)
+
+Which four DHCP messages are exchanged, and in which order? (1 point)
+
+### Answer
+Discover, Offer, Request, ACK
+
+## 1.2 DHCP trace
+> ![](assets/trace.png)
+
+Which IP address is the client offered, and for how long? (1 point)
+
+### Answer
+192.168.50.23, for 1 day (86,400 seconds).
+Where to look: Your (client) IP address, and the IP Address Lease Time option.
+
+## 1.3 DHCP trace
+> ![](assets/trace.png)
+
+Which three other pieces of information about the network does the client get in the selected packet? (1 point)
+
+### Answer
+The subnet mask (255.255.255.0), the router (192.168.50.1) and the DNS server (192.168.50.53).
+
+## 1.4 DHCP trace
+> ![](assets/trace.png)
+
+Why is packet 1 sent from 0.0.0.0 to 255.255.255.255? (1 point)
+
+### Answer
+The client has no IP address yet, and it does not know the address of the DHCP server, so it has to broadcast.
+
+## 1.5 DHCP trace
+> ![](assets/trace.png)
+
+Which transport layer protocol does DHCP use, and why not the other one? (1 point)
+
+### Answer
+UDP. Without an IP address, the client cannot do a TCP handshake, and TCP does not support broadcast.
+
+## 1.6 DHCP trace
+> ![](assets/trace.png)
+
+How many usable host addresses does the client's subnet have? (1 point)
+
+### Answer
+254
+The mask 255.255.255.0 is a /24, so $2^{8} - 2 = 254$. The network and broadcast addresses cannot be used.
+
+## 2.1 Forwarding
 > Forwarding table: 10.0.0.0/8 → port 0, 10.20.0.0/16 → port 1, 10.20.30.0/24 → port 2, 10.20.30.64/26 → port 3, default → port 4.
 
-Give the output port, with a short reason, for: 10.20.30.100, 10.20.30.130, 10.20.31.5, 10.21.0.1 and 192.168.1.1.
+Which output port is used for each destination? a) 10.20.30.100 b) 10.20.30.130 c) 10.20.31.5 d) 10.21.0.1 e) 192.168.1.1 (2 points)
 
 ### Answer
-10.20.30.100 → **port 3**: the /26 covers .64 to .127.
-10.20.30.130 → **port 2**: outside the /26, inside the /24.
-10.20.31.5 → **port 1**: only the /16 and /8 match.
-10.21.0.1 → **port 0**: only the /8 matches.
-192.168.1.1 → **port 4**: default.
+a) **Port 3:** the /26 covers .64 to .127.
+b) **Port 2:** outside the /26, inside the /24.
+c) **Port 1:** only the /16 and the /8 match.
+d) **Port 0:** only the /8 matches.
+e) **Port 4:** the default.
 
-## Written
-Eve sits between two routers that use IPsec with ESP in tunnel mode. Can she read the content, see the original IP addresses, flip bits undetected, or replay a datagram?
+## 2.2 Forwarding
+What is longest prefix matching? Explain in one sentence. (1 point)
 
 ### Answer
-**Content:** no, it is encrypted.
-**Original addresses:** no, the whole original datagram is encrypted. She only sees the tunnel endpoints.
-**Flip bits:** no, the MAC reveals it.
-**Replay:** no, the sequence numbers reveal duplicates.
+When several entries match the destination address, the one with the longest prefix is used, as it is the most specific.
+
+## 2.3 Forwarding
+What is the difference between the data plane and the control plane of a router? (1 point)
+
+### Answer
+The data plane forwards each packet from input to output port, in nanoseconds. The control plane computes the routes that fill the forwarding table, in milliseconds or slower.
+
+## 2.4 Forwarding
+What is head-of-the-line blocking at an input port? (1 point)
+
+### Answer
+The first datagram in the queue has to wait for its output port, and thereby holds back the ones behind it, even if their output ports are free.
+
+## 3.1 Addressing & NAT
+You need a subnet with at least 100 usable addresses. What is the smallest one that is enough? Show why. (1 point)
+
+### Answer
+A /25: $2^{7} - 2 = 126$. A /26 only has $2^{6} - 2 = 62$.
+
+## 3.2 Addressing & NAT
+> The laptop 192.168.1.23 sends from port 50123 to 130.225.157.1:443. The NAT router has the public address 87.52.10.4 and chooses port 62001.
+
+Which source address and port does the server see, and what does the router store? (2 points)
+
+### Answer
+The server sees **87.52.10.4:62001**.
+The NAT table stores (87.52.10.4, 62001) ↔ (192.168.1.23, 50123), so that replies can be sent back to the laptop.
+
+## 3.3 Addressing & NAT
+Give one advantage of NAT and one point of criticism. (1 point)
+
+### Answer
+**Advantage:** many devices share one public address. Also valid: addresses inside can be changed freely.
+**Criticism:** a network layer device changes port numbers, which belong to the transport layer. Also valid: outside clients cannot directly reach a server behind NAT.
+
+## 4.1 IPv6
+Name two fields from the IPv4 header that IPv6 left out, and one reason for it. (1 point)
+
+### Answer
+Two of: checksum, fragmentation fields, options. The header becomes simple with a fixed length of 40 bytes, so routers can process it faster.
+
+## 4.2 IPv6
+How can IPv6 datagrams cross a part of the network that only supports IPv4? (1 point)
+
+### Answer
+By tunnelling: the whole IPv6 datagram is carried as the payload of an IPv4 datagram.
+
+## 5.1 IPsec
+What does ESP provide that AH does not? (1 point)
+
+### Answer
+Confidentiality, since ESP encrypts the content.
+
+## 5.2 IPsec
+> Eve sits between two routers that use IPsec with ESP in tunnel mode.
+
+Can she a) read the content, b) see the original IP addresses, c) change bits without being noticed, d) replay a datagram? Explain briefly. (2 points)
+
+### Answer
+a) No, it is encrypted.
+b) No, the whole original datagram is encrypted. She only sees the addresses of the two routers.
+c) No, the MAC reveals it.
+d) No, the sequence numbers reveal duplicates.

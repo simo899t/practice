@@ -361,11 +361,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01a-cybersecurity-fundamentals/lecture01a-cybersecurity-fundamentals.md",
-        "questions": 24,
-        "points": 26,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -376,11 +374,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture01b-crypto-primer/lecture01b-crypto-primer.md",
-        "questions": 27,
-        "points": 32,
+        "questions": 18,
+        "points": 18,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -391,10 +387,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture02-networking-fundamentals/lecture02-networking-fundamentals.md",
-        "questions": 24,
-        "points": 24,
+        "questions": 17,
+        "points": 17,
         "formats": [
-          "single",
           "open"
         ],
         "sources": []
@@ -405,10 +400,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture03-application-layer/lecture03-application-layer.md",
-        "questions": 32,
-        "points": 32,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
           "open"
         ],
         "sources": []
@@ -419,11 +413,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture04-transport-layer/lecture04-transport-layer.md",
-        "questions": 41,
-        "points": 47,
+        "questions": 19,
+        "points": 19,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -434,11 +426,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05a-network-layer/lecture05a-network-layer.md",
-        "questions": 35,
-        "points": 44,
+        "questions": 17,
+        "points": 17,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -449,11 +439,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture05b-sdn/lecture05b-sdn.md",
-        "questions": 18,
-        "points": 25,
+        "questions": 11,
+        "points": 11,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -464,11 +452,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture06-link-layer/lecture06-link-layer.md",
-        "questions": 35,
-        "points": 41,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -479,11 +465,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture07-user-authentication/lecture07-user-authentication.md",
-        "questions": 40,
-        "points": 46,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -494,11 +478,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture08-human-factors/lecture08-human-factors.md",
-        "questions": 35,
-        "points": 38,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -509,11 +491,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture09-privacy/lecture09-privacy.md",
-        "questions": 39,
-        "points": 48,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -524,11 +504,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture10-firewalls-ids-ips/lecture10-firewalls-ids-ips.md",
-        "questions": 28,
-        "points": 35,
+        "questions": 16,
+        "points": 16,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -539,11 +517,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11a-attacking-systems/lecture11a-attacking-systems.md",
-        "questions": 27,
-        "points": 31,
+        "questions": 13,
+        "points": 13,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -554,11 +530,9 @@
         "year": 2026,
         "folder": "Lectures 2026",
         "file": "courses/AI510_CYBER/lecture11b-standards-frameworks/lecture11b-standards-frameworks.md",
-        "questions": 20,
-        "points": 23,
+        "questions": 11,
+        "points": 11,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -569,10 +543,9 @@
         "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general1-calculations/general1-calculations.md",
-        "questions": 20,
-        "points": 20,
+        "questions": 19,
+        "points": 19,
         "formats": [
-          "single",
           "open"
         ],
         "sources": []
@@ -583,11 +556,9 @@
         "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general2-attacks-defences/general2-attacks-defences.md",
-        "questions": 20,
-        "points": 32,
+        "questions": 15,
+        "points": 15,
         "formats": [
-          "single",
-          "group",
           "open"
         ],
         "sources": []
@@ -598,10 +569,9 @@
         "year": 2026,
         "folder": "General quizzes",
         "file": "courses/AI510_CYBER/general3-mixed-up/general3-mixed-up.md",
-        "questions": 25,
-        "points": 25,
+        "questions": 18,
+        "points": 18,
         "formats": [
-          "single",
           "open"
         ],
         "sources": []

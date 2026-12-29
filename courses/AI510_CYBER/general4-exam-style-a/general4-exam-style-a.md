@@ -240,7 +240,7 @@ Age and postcode are the quasi-identifiers. Which level of k-anonymity is reache
 
 ### Answer
 k = 3
-Groups: 20-39/50\*\*: 4, 40-59/50\*\*: 3, 20-39/52\*\*: 4, 40-59/52\*\*: 3. The smallest group decides.
+Groups: 20-39/50xx: 4, 40-59/50xx: 3, 20-39/52xx: 4, 40-59/52xx: 3. The smallest group decides.
 
 ## 7.3 Privacy
 > ![](assets/table2-anonymised.png)
@@ -249,7 +249,7 @@ Diagnosis is the sensitive attribute. Which level of l-diversity is reached? (1 
 
 ### Answer
 l = 1
-Everyone in the group 40-59/50\*\* has cancer. The other groups have 3 different diagnoses, but the least diverse group decides.
+Everyone in the group 40-59/50xx has cancer. The other groups have 3 different diagnoses, but the least diverse group decides.
 
 ## 7.4 Privacy
 > ![](assets/table2-anonymised.png)
@@ -257,7 +257,7 @@ Everyone in the group 40-59/50\*\* has cancer. The other groups have 3 different
 You know that your neighbour Karen is 44, lives in postcode 5000 and is in the dataset. What do you learn about her, although the dataset is k-anonymous? (1 point)
 
 ### Answer
-That she has cancer. She must be in the group 40-59/50\*\*, where all three records have the same diagnosis.
+That she has cancer. She must be in the group 40-59/50xx, where all three records have the same diagnosis.
 This is why k-anonymity alone is not enough, and l-diversity is needed.
 
 ## 8.1 Firewalls, IDS & IPS
