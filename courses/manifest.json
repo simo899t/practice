@@ -294,6 +294,23 @@
     "title": "AI510 - Cybersecurity and Innovation",
     "tests": [
       {
+        "id": "exam2026-jan",
+        "title": "Exam January 2026",
+        "year": 2026,
+        "file": "courses/AI510_CYBER/exam2026-jan/exam2026-jan.md",
+        "questions": 25,
+        "points": 25,
+        "formats": [
+          "open"
+        ],
+        "sources": [
+          {
+            "name": "AI510_DM586_Exam_January_2026",
+            "file": "courses/AI510_CYBER/exam2026-jan/AI510_DM586_Exam_January_2026.pdf"
+          }
+        ]
+      },
+      {
         "id": "mock-exam",
         "title": "Mock Exam 2026",
         "year": 2026,
