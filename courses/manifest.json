@@ -606,6 +606,14 @@
         ],
         "sources": []
       }
+    ],
+    "archive": [
+      {
+        "title": "All practice tests with answers",
+        "kind": "Solutions",
+        "file": "courses/AI510_CYBER/archive/AI510_practice_tests_with_answers.pdf",
+        "year": 2026
+      }
     ]
   }
 ]
